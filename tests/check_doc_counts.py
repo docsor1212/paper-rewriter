@@ -55,6 +55,9 @@ if n_items != 12:
 for name, doc in (("SKILL_ZH.md", zh), ("SKILL.md", read("SKILL.md"))):
     for mm in re.finditer(r"(六件|七件|八件)", doc):
         fails.append("%s 仍用旧口径「%s」（现役=00-11 共 12 件）" % (name, mm.group(1)))
+    for _l in doc.splitlines():
+        if "11 个编号件（00-10）" in _l and "当时" not in _l:
+            fails.append("%s 旧件数口径「11 个编号件（00-10）」未时点化（须带「当时」限定，现役=00-11 共 12 件）" % name)
     for mm in re.finditer(r"[（(](\d+)\s*件[）)]", doc):
         if int(mm.group(1)) != n_items:
             fails.append("%s 自查包「%s 件」vs 实际 %d 件" % (name, mm.group(1), n_items))
