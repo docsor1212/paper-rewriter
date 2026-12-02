@@ -9,7 +9,7 @@
   沉淀反应）不误报。朴素词表会把它们当机器腔特征，这是本引擎的核心差异化。
 """
 
-__version__ = "5.27.0"
+__version__ = "5.24.0"
 
 import json
 import os
@@ -402,7 +402,7 @@ def scan_chunked(text, lang=None, profile="academic", source_ext="",
                  max_chars=800_000, overlap=2000, time_budget=None, degrade=False):
     """分块扫描（v2.2.0 重叠缝合口径）：各块独立 scan 后合并。
 
-    degrade（v3.9.0 降级机制，stability 反馈「单块超时导致整体失败」）：
+    degrade（v3.9.0 降级机制，评测 stability 点名「单块超时导致整体失败」）：
     True 时单块超时先以 2× 预算重试一次，仍超时则把该块标记为降级（跳过其
     命中、继续其余块），结果带 degraded_chunks=[{start,end,chars,retried}]，
     不再抛异常中止整体。False 保持 v2.2-3.8 行为（单块超时=整体 ValueError）。
@@ -1711,7 +1711,7 @@ def fail(msg, hint=""):
 
 
 # ---------------------------------------------------------------------------
-# 批量断点续传（v3.7.0，stability 处方——反馈缺口「缺少断点续传」）：
+# 批量断点续传（v3.7.0，stability 处方——评测指名缺口「缺少断点续传」）：
 # --batch 每处理完一个文件就把该文件的结果原子落进 <目录>/.pr_batch_state.json，
 # 中断（Ctrl+C/断电/超时）后用 --resume 重跑：已完成且文件未变的直接复用，
 # 失败与变更过的自动重跑。detect/pipeline 两个 CLI 共用本节实现；

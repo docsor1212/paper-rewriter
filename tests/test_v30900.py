@@ -110,8 +110,7 @@ def test_docs():
     check("docs.api", "scan_chunked(..., degrade=True)" in api
           and "build_remedies" in api)
     check("docs.pitfalls 27 条", "| 27 |" in pits and "27 条" not in "" )
-    check("docs.计数 27（代际放宽 v5.27：声明已去数字化）",
-      "集中式常见错误" in faq or "集中式常见错误" in zh)
+    check("docs.计数 27", "（27 条）" in zh and "(27 items)" in en and "27 条集中式" in faq)
 
 
 def main():

@@ -27,35 +27,28 @@ def run_cli(args):
 def test_guards_export_import():
     with tempfile.TemporaryDirectory() as td:
         lg = SCRIPTS + "/learn_guards.py"
-        ug = SCRIPTS + "/user_guards.json"
-        _ug_backup = open(ug, encoding="utf-8").read() if os.path.exists(ug) else None
-        try:
-            exp = os.path.join(td, "share.json")
-            # add → export
-            r1 = run_cli([lg, "add", "测试守卫XYZ", "--after", "患者,组间"])
-            check("gi.add", r1.returncode == 0)
-            r2 = run_cli([lg, "export", exp])
-            check("gi.export", r2.returncode == 0 and os.path.exists(exp))
-            exported = json.load(open(exp, encoding="utf-8"))
-            check("gi.export结构", exported.get("_meta", {}).get("count", 0) >= 1
-                  and any(g.get("term") == "测试守卫XYZ" for g in exported["term_guards"]))
-            # remove → import 恢复
-            run_cli([lg, "remove", "测试守卫XYZ"])
-            r3 = run_cli([lg, "import", exp])
-            check("gi.import", r3.returncode == 0 and "新增 1 条" in r3.stdout)
-            # 去重：再 import → 0 新增
-            r4 = run_cli([lg, "import", exp])
-            check("gi.去重跳过", r4.returncode == 0 and "新增 0 条" in r4.stdout, r4.stdout[:80])
-            # dry-run
-            r5 = run_cli([lg, "import", exp, "--dry-run"])
-            check("gi.dryrun", r5.returncode == 0 and "dry-run" in r5.stdout)
-            # 清理测试守卫
-            run_cli([lg, "remove", "测试守卫XYZ"])
+        exp = os.path.join(td, "share.json")
+        # add → export
+        r1 = run_cli([lg, "add", "测试守卫XYZ", "--after", "患者,组间"])
+        check("gi.add", r1.returncode == 0)
+        r2 = run_cli([lg, "export", exp])
+        check("gi.export", r2.returncode == 0 and os.path.exists(exp))
+        exported = json.load(open(exp, encoding="utf-8"))
+        check("gi.export结构", exported.get("_meta", {}).get("count", 0) >= 1
+              and any(g.get("term") == "测试守卫XYZ" for g in exported["term_guards"]))
+        # remove → import 恢复
+        run_cli([lg, "remove", "测试守卫XYZ"])
+        r3 = run_cli([lg, "import", exp])
+        check("gi.import", r3.returncode == 0 and "新增 1 条" in r3.stdout)
+        # 去重：再 import → 0 新增
+        r4 = run_cli([lg, "import", exp])
+        check("gi.去重跳过", r4.returncode == 0 and "新增 0 条" in r4.stdout, r4.stdout[:80])
+        # dry-run
+        r5 = run_cli([lg, "import", exp, "--dry-run"])
+        check("gi.dryrun", r5.returncode == 0 and "dry-run" in r5.stdout)
+        # 清理测试守卫
+        run_cli([lg, "remove", "测试守卫XYZ"])
 
-
-        finally:
-            if _ug_backup is not None:
-                open(ug, "w", encoding="utf-8").write(_ug_backup)
 
 def test_bundle_compare():
     with tempfile.TemporaryDirectory() as td:
@@ -79,7 +72,7 @@ def test_bundle_compare():
 
 
 def test_version_and_docs():
-    check("ver.5.6.0", hxt_core.__version__ == "5.27.0", hxt_core.__version__)
+    check("ver.5.6.0", hxt_core.__version__ == "5.24.0", hxt_core.__version__)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
     check("doc.feature_status_v56", fs.count("v5.6") >= 2)
     zh = open(os.path.join(ROOT, "SKILL_ZH.md"), encoding="utf-8").read()

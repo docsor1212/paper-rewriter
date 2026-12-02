@@ -52,7 +52,7 @@ def test_s4_dualform():
 def test_docs():
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
     check("doc.fs515", fs.count("v5.15") >= 2)
-    check("doc.HXT EN 行（v5.27 代际放宽：内部代号中性化）", "主文档 EN 真内容" in fs)
+    check("doc.HXT EN 行", "镜像 slug 主文档 EN 真内容" in fs)
     zh = open(os.path.join(ROOT, "SKILL_ZH.md"), encoding="utf-8").read()
     check("doc.ZH", "双形态自适应" in zh and "功能状态（v%s）" % hxt_core.__version__ in zh)
     en = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
@@ -78,7 +78,7 @@ def test_autopub_redlines():
 
 
 def test_version():
-    check("ver.5.15.0", hxt_core.__version__ == "5.27.0", hxt_core.__version__)
+    check("ver.5.15.0", hxt_core.__version__ == "5.24.0", hxt_core.__version__)
 
 
 def main():

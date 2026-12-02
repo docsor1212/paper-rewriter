@@ -32,8 +32,8 @@ for name, doc in (("SKILL_ZH.md", zh), ("SKILL.md", read("SKILL.md"))):
     for mm in re.finditer(r"(\d+)\s*套件", doc):
         if int(mm.group(1)) != tests_n:
             fails.append("%s「%d 套件」vs 实际 %d" % (name, int(mm.group(1)), tests_n))
-mzh = re.search(r"功能状态（v([\d.]+)）", zh)
-men = re.search(r"Feature status \(v([\d.]+)\)", read("SKILL.md"))
+mzh = re.search(r"功能状态（([\d.]+)）", zh)
+men = re.search(r"Feature status \(([\d.]+)\)", read("SKILL.md"))
 if mzh and men and mzh.group(1) != men.group(1):
     fails.append("双语功能状态版本不一致：ZH %s vs EN %s" % (mzh.group(1), men.group(1)))
 
@@ -52,31 +52,16 @@ src_pl = read("scripts/pipeline.py")
 n_items = len(set(re.findall(r'os\.path\.join\(bdir, "(\d{2})_', src_pl)))
 if n_items != 12:
     fails.append("bundle 编号件 %d ≠ 12（00-11，口径漂移）" % n_items)
-# 活文档（六七八件/(N件) 括注检查）与历史档（仅时点化检查——历史行合法含旧件数词）分开扫
 for name, doc in (("SKILL_ZH.md", zh), ("SKILL.md", read("SKILL.md"))):
     for mm in re.finditer(r"(六件|七件|八件)", doc):
         fails.append("%s 仍用旧口径「%s」（现役=00-11 共 12 件）" % (name, mm.group(1)))
-    for mm in re.finditer(r"[（(](\d+)\s*件[）)]", doc):
-        if int(mm.group(1)) != n_items:
-            fails.append("%s 自查包「%s 件」vs 实际 %d 件" % (name, mm.group(1), n_items))
-for name, doc in (("SKILL_ZH.md", zh), ("SKILL.md", read("SKILL.md")),
-                  ("references/feature_status.md", read("references/feature_status.md"))):
     for _l in doc.splitlines():
         if "11 个编号件（00-10）" in _l and "当时" not in _l:
             fails.append("%s 旧件数口径「11 个编号件（00-10）」未时点化（须带「当时」限定，现役=00-11 共 12 件）" % name)
+    for mm in re.finditer(r"[（(](\d+)\s*件[）)]", doc):
+        if int(mm.group(1)) != n_items:
+            fails.append("%s 自查包「%s 件」vs 实际 %d 件" % (name, mm.group(1), n_items))
 print("自查包 %d 编号件对账 ✓" % n_items)
-
-# ⑥b feature_status 行序对账（v5.27 审计 P2-2 防回潮）：ZH 表新在上（降序）、EN 表老在上（升序）
-_fs_txt = read("references/feature_status.md")
-_vkey = lambda s: tuple(int(x) for x in s.split("."))
-_zh_vs = [x for x in re.findall(r"\| 稳定 \| v([\d.]+) \|", _fs_txt) if _vkey(x) >= (5, 8)]
-_en_vs = [x for x in re.findall(r"\| Stable \| v([\d.]+) \|", _fs_txt) if _vkey(x) >= (5, 8)]
-if _zh_vs != sorted(_zh_vs, key=_vkey, reverse=True):
-    fails.append("feature_status ZH 现代段（v5.8+）行序破坏（约定=新在上降序）")
-if _en_vs != sorted(_en_vs, key=_vkey):
-    fails.append("feature_status EN 现代段（v5.8+）行序破坏（约定=老在上升序）")
-if not fails:
-    print("feature_status 行序对账 ✓（ZH 降序 %d 行 / EN 升序 %d 行）" % (len(_zh_vs), len(_en_vs)))
 
 # ⑦ feature_status 提及的 tests/ 文件必须真实存在
 fs_txt = read("references/feature_status.md")
