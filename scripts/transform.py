@@ -216,6 +216,9 @@ def main():
                          "「不仅X而且Y」→「X，且Y」。零信息损失；不替代 agent 深改，"
                          "操作全部进 --track 可审计")
     _g_common.add_argument("--track", help="输出修订记录到此路径（同时生成 .md 与 .json）")
+    _g_common.add_argument("--stat", action="store_true",
+                           help="输出人读改动统计摘要（字符/句数变化+逐操作处数+前后特征分；"
+                                "替代缺省 JSON 报告；与 --batch/--dry-run 互斥）")
     _g_adv.add_argument("-q", "--quiet", action="store_true", help="只写文件不打印报告")
     _g_adv.add_argument("--lang", choices=["zh", "en", "auto"], default="auto")
     _g_adv.add_argument("--lexicon", metavar="文件",
@@ -233,10 +236,13 @@ def main():
     args = ap.parse_args()
 
     # ── 批量清洗（v5.19.0）：目录逐文件，输出已存在=跳过（断点续跑）──
+    if getattr(args, "stat", False) and getattr(args, "dry_run", False) and not args.batch:
+        print("错误: --stat 与 --dry-run 互斥（统计面向实际执行）", file=sys.stderr)
+        sys.exit(2)
     if getattr(args, "batch", None):
         # v5.20 审计 P1：--batch 与单文件旗标互斥——同给响亮拒绝（防 --dry-run 静默写盘）
-        if getattr(args, "dry_run", False) or args.file or args.output:
-            print("错误: --batch 与 --dry-run/-o/单文件输入互斥——预览请去掉 --batch 单跑 --dry-run",
+        if getattr(args, "dry_run", False) or args.file or args.output or getattr(args, "stat", False):
+            print("错误: --batch 与 --dry-run/-o/单文件输入/--stat 互斥——预览请去掉 --batch 单跑 --dry-run",
                   file=sys.stderr)
             sys.exit(2)
         import glob as _glob
@@ -377,6 +383,39 @@ def main():
             print("错误: 无法写入修订记录（%s）" % e, file=sys.stderr)
             sys.exit(2)
         print("修订记录已写入 %s.md / %s.json" % (base, base), file=sys.stderr)
+
+    if getattr(args, "stat", False):
+        ro = hxt_core.scan(text, lang=None if args.lang == "auto" else args.lang)
+        rn = hxt_core.scan(out, lang=None if args.lang == "auto" else args.lang)
+        n_s_orig = len([s for s in hxt_core.split_sentences(text) if len(s.strip()) >= 2])
+        n_s_new = len([s for s in hxt_core.split_sentences(out) if len(s.strip()) >= 2])
+        stat = {"stat": True,
+                "chars": [len(text), len(out)],
+                "sentences": [n_s_orig, n_s_new],
+                "ops": dict(sorted(applied.items(), key=lambda kv: -kv[1])),
+                "removed_sentences": len(removed),
+                "removed_samples": [str(x)[:48] for x in removed[:3]],
+                "score": [ro["score"], ro["level"], rn["score"], rn["level"]],
+                "output": args.output or "(stdout)",
+                "note": "机械清洗只覆盖语法安全层；深改按 references 指南，改完跑 verify.py"}
+        if True:
+            print("== 改动统计 ==")
+            print("字符: %d → %d（%+.1f%%）| 句数: %d → %d" % (
+                stat["chars"][0], stat["chars"][1],
+                (stat["chars"][1] - stat["chars"][0]) * 100.0 / max(1, stat["chars"][0]),
+                n_s_orig, n_s_new))
+            print("前后特征分: %d[%s] → %d[%s]（机械层预期小幅下降）" % (
+                ro["score"], ro["level"], rn["score"], rn["level"]))
+            total_ops = sum(stat["ops"].values())
+            print("替换明细: %d 类 %d 处" % (len(stat["ops"]), total_ops))
+            for k, v in stat["ops"].items():
+                print("  · %s ×%d" % (k, v))
+            if stat["removed_sentences"]:
+                print("删除句: %d 句" % stat["removed_sentences"])
+                for smp in stat["removed_samples"]:
+                    print("    - %s" % smp)
+            print("口径: " + stat["note"])
+        sys.exit(0)
 
     if not args.quiet:
         report = {

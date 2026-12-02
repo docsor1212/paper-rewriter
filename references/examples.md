@@ -648,4 +648,13 @@ python scripts/transform.py --batch 目录 --csv 汇总.csv
 
 # 主文档 --help 参数分组（v5.24）：常用组在前，高级与 CI 集成组在后
 python scripts/detect.py --help
+
+# 逐句归因 CSV 导出（v5.25）+ 机械清洗改动统计（v5.25）
+python scripts/detect.py draft.txt --sentences --csv 逐句表.csv
+python scripts/transform.py draft.txt -o out.txt --stat
+#   == 改动统计 ==
+#   字符: 38 → 38（+0.0%）| 句数: 2 → 2
+#   前后特征分: 46[中] → 46[中]（机械层预期小幅下降）
+#   替换明细: 1 类 7 处
+#     · 全角字母数字归一 ×7
 ```

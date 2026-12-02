@@ -556,6 +556,20 @@ def main():
                   "长文建议先按章节拆分）" % (_cap, len(_sents), _cap), file=sys.stderr)
         if sent_rows:
             r["sentence_attrib"] = sent_rows
+        if getattr(args, "csv", None):
+            import csv as _csv
+            try:
+                with open(args.csv, "w", encoding="utf-8-sig", newline="") as cf:
+                    _w = _csv.writer(cf)
+                    _w.writerow(["i", "score", "level", "top", "hits", "text"])
+                    for _row in sent_rows:
+                        _w.writerow([_row["i"], _row["score"], _row["level"],
+                                     _row["top"], _row["hits"], _row["text"]])
+                print("逐句归因 CSV 已写入 %s（%d 行）" % (args.csv, len(sent_rows)),
+                      file=sys.stderr)
+            except OSError as e:
+                print("错误: 无法写入 %s（%s）" % (args.csv, e), file=sys.stderr)
+                sys.exit(2)
 
     if args.suggestions:
         guide = {"zh": "references/style_guide_zh.md",
@@ -591,7 +605,7 @@ def main():
             sys.exit(2)
 
     if (getattr(args, "csv", None) or getattr(args, "summary_json", False)) and not args.batch:
-        print("[提示] --csv/--summary-json 需配 --batch 生效（单文件用 -j/--score）", file=sys.stderr)
+        print("[提示] --csv 需配 --batch（批量汇总）或 --sentences（逐句表）；--summary-json 需配 --batch（单文件用 -j/--score）", file=sys.stderr)
     if getattr(args, "summary_json", False):
         import json as _json
         _top = sorted(r.get("categories", {}).items(),
