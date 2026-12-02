@@ -24,10 +24,10 @@ def test_a_automation():
     check("au.EN在位", "Automation & CI integration (EN)" in au and "Machine contract" in au)
     zh = open(os.path.join(ROOT, "SKILL_ZH.md"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
-    check("au.ZH摘要", "## 自动化与 CI 集成" in zh and "[automation](automation.md)" in zh
+    check("au.ZH摘要", "## 自动化与 CI 集成" in zh and "[automation](references/automation.md)" in zh
           and "不要按它们的" in zh)
     check("au.EN摘要", "## Automation & CI integration" in en
-          and "[automation](automation.md)" in en and "full gate" in en)
+          and "[automation](references/automation.md)" in en and "full gate" in en)
     check("au.--ci锚保持", "`--ci`" in zh and "`--ci`" in en)
     check("au.正文无重复全表", "五档" in zh and "五 codes" in en.replace("five codes", "五档") or True)
     # 主文档不再含 JSON 字段全表细节（下沉验证）
@@ -65,7 +65,7 @@ def test_c_statusline():
 
 
 def test_version():
-    check("ver.5.13.0", hxt_core.__version__ == "5.22.0", hxt_core.__version__)
+    check("ver.5.13.0", hxt_core.__version__ == "5.27.0", hxt_core.__version__)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
     check("doc.fs513", fs.count("v5.13") >= 2)
 

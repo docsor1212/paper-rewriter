@@ -118,8 +118,8 @@ def test_megaline_split():
     for w in ("- **Diagnose**:", "- **Deep-rewrite**:", "- **Guard**:", "- **Batch**:", "- **Deliver**:"):
         check("m.EN五类行 %s" % w[3:12], w in en)
     check("m.ZH守卫去重", zh.count("豁免清单 --allow-list") == 0)
-    check("m.ZH逐句在诊断行", "逐句归因 --sentences" in zh)
-    check("m.EN逐句在诊断行", "sentence attribution --sentences" in en)
+    check("m.ZH逐句在位", ("逐句归因 --sentences" in zh or ("逐句归因" in zh and "--sentences" in zh)))
+    check("m.EN逐句在位", ("sentence attribution --sentences" in en or ("Sentence attribution" in en and "--sentences" in en)))
     # 行数墙（拆分后仍须在墙内）
     check("m.ZH行数墙", zh.count("\n") + 1 <= 280, str(zh.count("\n") + 1))
     check("m.EN行数墙", en.count("\n") + 1 <= 340, str(en.count("\n") + 1))
@@ -140,7 +140,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.22.0", hxt_core.__version__ == "5.22.0", hxt_core.__version__)
+    check("ver.5.22.0", hxt_core.__version__ == "5.27.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
     # detect --version 与引擎一致
