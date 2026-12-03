@@ -218,7 +218,8 @@ def main():
     _g_common.add_argument("--track", help="输出修订记录到此路径（同时生成 .md 与 .json）")
     _g_common.add_argument("--stat", action="store_true",
                            help="输出人读改动统计摘要（字符/句数变化+逐操作处数+前后特征分；"
-                                "替代缺省 JSON 报告；与 --batch/--dry-run 互斥）")
+                                "替代缺省 JSON 报告；与 --batch/--dry-run 互斥；"
+                                "--stat --csv 文件 同时导出统计 CSV）")
     _g_adv.add_argument("-q", "--quiet", action="store_true", help="只写文件不打印报告")
     _g_adv.add_argument("--lang", choices=["zh", "en", "auto"], default="auto")
     _g_adv.add_argument("--lexicon", metavar="文件",
@@ -231,7 +232,7 @@ def main():
     _g_common.add_argument("--in-place", action="store_true",
                     help="配合 --batch：原地覆盖原文件（不生成 _clean 副本，先备份 .bak）")
     _g_adv.add_argument("--csv", metavar="文件",
-                    help="批量汇总 CSV（v5.19.0：文件/替换类数/替换次数/删除句数）——配 --batch")
+                    help="批量汇总 CSV（v5.19.0）配 --batch；或 --stat --csv 文件 导出改动统计 CSV（v5.27.0）")
     ap.add_argument("--version", action="version", version="%(prog)s " + hxt_core.__version__)
     args = ap.parse_args()
 
@@ -415,6 +416,25 @@ def main():
                 for smp in stat["removed_samples"]:
                     print("    - %s" % smp)
             print("口径: " + stat["note"])
+        if getattr(args, "csv", None):
+            import csv as _csvm
+            try:
+                with open(args.csv, "w", encoding="utf-8-sig", newline="") as cf:
+                    _w = _csvm.writer(cf)
+                    _w.writerow(["metric", "value"])
+                    _w.writerow(["chars_before", stat["chars"][0]])
+                    _w.writerow(["chars_after", stat["chars"][1]])
+                    _w.writerow(["sentences_before", stat["sentences"][0]])
+                    _w.writerow(["sentences_after", stat["sentences"][1]])
+                    _w.writerow(["score_before", "%d %s" % (stat["score"][0], stat["score"][1])])
+                    _w.writerow(["score_after", "%d %s" % (stat["score"][2], stat["score"][3])])
+                    _w.writerow(["removed_sentences", stat["removed_sentences"]])
+                    for k, v in stat["ops"].items():
+                        _w.writerow(["op:%s" % k, v])
+                print("改动统计 CSV 已写入 %s" % args.csv, file=sys.stderr)
+            except OSError as e:
+                print("错误: 无法写入 %s（%s）" % (args.csv, e), file=sys.stderr)
+                sys.exit(2)
         sys.exit(0)
 
     if not args.quiet:

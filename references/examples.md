@@ -377,6 +377,7 @@ python scripts/verify.py 原稿.txt 改稿.txt
 #   修复三步: ①按「怎么修」逐条恢复（术语误伤用 learn_guards.py 固化豁免）
 #             ②重跑至 PASS ③交付前再跑 compare.py 留档
 # --json 时报告带 remedies 字段（agent/CI 可程序化消费）
+```
 
 ### 分块扫描降级（v3.9.0）
 
@@ -645,6 +646,11 @@ python scripts/verify.py 原稿.txt 改稿.txt --allow-list 豁免.json --strict
 
 # 批量（v5.19）：目录清洗断点续跑 + CSV 汇总
 python scripts/transform.py --batch 目录 --csv 汇总.csv
+
+# 豁免清单发布/共享前预检（v5.26）：坏正则逐行报错、超长行拦截
+python scripts/learn_guards.py validate 豁免.txt --allow-list
+# 统计一致性批量汇总 CSV（v5.26）
+python scripts/check_stats.py --batch 章节目录 --csv 汇总.csv
 
 # 主文档 --help 参数分组（v5.24）：常用组在前，高级与 CI 集成组在后
 python scripts/detect.py --help

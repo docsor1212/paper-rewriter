@@ -53,7 +53,6 @@ print(r["score"], r["level"], r["categories"].get("zh_jargon", {}).get("count"))
 > detect CLI 追加：`--sentences`（v5.22）时 `--json` 输出另含 `sentence_attrib[]`
 > （逐句 `{i, score, level, top, hits, text}`）——CLI 层扩展，`scan()` 函数契约不变；
 > 句级分数=单句特征命中，与全文分口径不同（密度类信号按句不触发）。
-```
 
 ### hxt_core.scan_chunked(text, lang=None, profile="academic") → dict
 

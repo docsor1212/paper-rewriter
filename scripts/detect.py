@@ -535,7 +535,13 @@ def main():
     r["hints"] = hxt_core.build_hints(text, r, profile=args.profile)
 
     sent_rows = None
-    if getattr(args, "sentences", False):
+    _sent_wanted = getattr(args, "sentences", False) and not (
+        getattr(args, "score", False) or getattr(args, "summary_json", False))
+    if getattr(args, "sentences", False) and (
+            getattr(args, "score", False) or getattr(args, "summary_json", False)):
+        print("[提示] --sentences 与 -s/--summary-json 同用时跳过逐句扫描（快消费无逐句输出）",
+              file=sys.stderr)
+    if _sent_wanted:
         _ext = os.path.splitext(args.file or "")[1].lower()
         _sents = [s.strip() for s in hxt_core.split_sentences(text) if len(s.strip()) >= 2]
         _cap = 400
@@ -543,7 +549,8 @@ def main():
         for _i, _s in enumerate(_sents[:_cap], 1):
             _sr = hxt_core.scan(_s, source_ext=_ext,
                                 lang=None if args.lang == "auto" else args.lang,
-                                profile=args.profile)
+                                profile=args.profile,
+                                lexicon=getattr(args, "lexicon", None))
             _cats = sorted(_sr.get("categories", {}).items(),
                            key=lambda kv: -(kv[1]["weight"] * kv[1]["count"]))
             sent_rows.append({
@@ -554,7 +561,7 @@ def main():
         if len(_sents) > _cap:
             print("[提示] --sentences 句数上限 %d（实际 %d 句，仅归因前 %d 句；"
                   "长文建议先按章节拆分）" % (_cap, len(_sents), _cap), file=sys.stderr)
-        if sent_rows:
+        if getattr(args, "sentences", False):
             r["sentence_attrib"] = sent_rows
         if getattr(args, "csv", None):
             import csv as _csv

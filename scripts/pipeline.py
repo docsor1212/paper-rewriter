@@ -769,7 +769,8 @@ def main():
             _rows = []
             for _s in _sents:
                 _sr = hxt_core.scan(_s, lang=None if args.lang == "auto" else args.lang,
-                                    profile=args.profile)
+                                    profile=args.profile,
+                                    lexicon=getattr(args, "lexicon", None))
                 _cats = sorted(_sr.get("categories", {}).items(),
                                key=lambda kv: -(kv[1]["weight"] * kv[1]["count"]))
                 _rows.append((_sr["score"], _cats[0][1]["label"] if _cats else "—", _s))
