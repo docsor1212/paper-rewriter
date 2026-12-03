@@ -112,6 +112,9 @@ def main():
                             "vocabulary/ai_freq_vocab/auto_fixes/aggressive_fixes 同名键")
     p_val.add_argument("--template", action="store_true",
                        help="输出 HR3 共享词表最小模板（可直接作 --lexicon 外挂文件）")
+    p_val.add_argument("--allow-list", action="store_true", dest="allow_list",
+                       help="把 file 当豁免清单文本校验（每行一词或 re: 前缀正则；# 注释）——"
+                            "verify --allow-list 同款格式，发布/共享前预检")
 
     p_rm = sub.add_parser("remove", help="删除守卫：remove 术语")
     p_rm.add_argument("term")
@@ -202,6 +205,42 @@ def main():
                 if key in changed:
                     print("~ %s 变更 %d 条: %s" % (key, len(changed[key]),
                           "、".join(c["key"] for c in changed[key][:12])))
+        return
+
+    # ── validate --allow-list（v5.26.0）：豁免清单文本预检 ──
+    if args.cmd == "validate" and getattr(args, "allow_list", False):
+        target = args.file or ""
+        if not target:
+            print("错误: validate --allow-list 需要清单路径（validate 清单.txt --allow-list）",
+                  file=sys.stderr)
+            sys.exit(2)
+        if not os.path.exists(target):
+            print("文件不存在: %s" % target, file=sys.stderr)
+            sys.exit(2)
+        problems, n_plain, n_regex = [], 0, 0
+        with open(target, encoding="utf-8") as f:
+            for ln_no, raw in enumerate(f, 1):
+                w = raw.strip()
+                if not w or w.startswith("#"):
+                    continue
+                if len(w) > 120:
+                    problems.append("L%d 行超 120 字符（疑似误粘整句）: %s…" % (ln_no, w[:40]))
+                    continue
+                if w.startswith("re:"):
+                    try:
+                        re.compile(w[3:])
+                        n_regex += 1
+                    except re.error as pe:
+                        problems.append("L%d 坏正则 %r（%s）" % (ln_no, w[3:30], pe))
+                else:
+                    n_plain += 1
+        if problems:
+            print("VALIDATE FAIL（%d 项）:" % len(problems), file=sys.stderr)
+            for pp in problems:
+                print("  -", pp, file=sys.stderr)
+            sys.exit(1)
+        print("VALIDATE OK：豁免清单 %s（纯词 %d 项 / re: 正则 %d 条；"
+              "运行时 verify --allow-list 同款语义）" % (target, n_plain, n_regex))
         return
 
     # ── validate（v5.21.0，HR3 配套）：守卫/外挂词表 schema 校验 + 共享模板输出 ──
