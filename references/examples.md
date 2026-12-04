@@ -634,6 +634,9 @@ python scripts/detect.py draft.txt --sentences
 #       2 |   0 低    | —                    | 本研究回顾性分析 218 例患者。
 #   `-j` 时输出 sentence_attrib[]（{i,score,level,top,hits,text}）
 
+# 逐句归因进单页 HTML 报告（v5.28）：高分句红色高亮
+python scripts/detect.py draft.txt --sentences --html 归因报告.html
+
 # 管线简报内直接给最密句 Top N（v5.24，深改排序）
 python scripts/pipeline.py draft.txt -o out.txt --sentences-top 3
 

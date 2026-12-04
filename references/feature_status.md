@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **逐句归因进 HTML 报告**（detect --sentences --html〔单页报告追加逐句归因表：分数/档/主导类别/句摘，高分句高亮+口径注脚——CLI 零新参，复用 scan dict 的 sentence_attrib〕） | 稳定 | v5.28 |
 | **统计 CSV 与报告解读充实**（transform --stat --csv〔改动统计 CSV 导出：字符/句数/前后分/逐操作 metric,value 形态〕·faq Q17/Q18〔逐句归因口径关系+改动统计解读——报告可解释性〕·pitfalls 补句级分口径混淆条〔现 28 条〕·errors 参数互斥行补 --sentences-top/--stat） | 稳定 | v5.27 |
 | **豁免清单预检与统计批量导出**（learn_guards validate --allow-list〔豁免清单文本预检：坏正则逐行报错/超长行拦截/纯词与 re: 分类计数——与 verify --allow-list 运行时同款语义，共享前发布前预检〕·check_stats --batch --csv〔逐文件一致性汇总 BOM CSV：file/issues/kinds+跨文件硬冲突/时点候选行〕） | 稳定 | v5.26 |
 | **逐句导出与改动统计**（detect --sentences --csv〔逐句归因表 BOM CSV：i/score/level/top/hits/text——机器消费与深改工单〕·transform --stat〔人读改动统计摘要：字符/句数变化+逐操作处数+前后特征分+删除句摘——机械清理透明化；与 --batch/--dry-run 互斥〕） | 稳定 | v5.25 |
@@ -106,6 +107,7 @@
 | **Sentence export & change stats** (detect --sentences --csv 〔per-sentence attribution BOM CSV: i/score/level/top/hits/text — machine consumption & deep-rewrite work orders〕 · transform --stat 〔human-readable change digest: char/sentence deltas + per-op counts + before/after scores + removed-sentence samples — mechanical cleanup made transparent; exclusive with --batch/--dry-run〕) | Stable | v5.25 |
 | **Allow-list precheck & stats batch export** (learn_guards validate --allow-list 〔allow-list text precheck: per-line bad-regex errors / overlong-line interception / plain-vs-re: counts — same semantics as verify --allow-list at runtime, preflight before sharing〕 · check_stats --batch --csv 〔per-file consistency digest BOM CSV: file/issues/kinds + cross-file hard/candidate rows〕) | Stable | v5.26 |
 | **Stats CSV & report-literacy enrichment** (transform --stat --csv 〔change-stats CSV export: char/sentence/before-after score/per-op rows in metric,value form〕 · faq Q17/Q18 〔sentence-attribution scale relation + change-digest reading — report explainability〕 · pitfalls gains sentence-score scale-confusion row 〔now 28〕 · errors mutex rows gain --sentences-top/--stat) | Stable | v5.27 |
+| **Sentence attribution in HTML** (detect --sentences --html 〔single-page report gains the per-sentence attribution table: score / level / dominant category / excerpt with dense-sentence highlight + scale note — zero new CLI flags, reuses sentence_attrib in the scan dict〕) | Stable | v5.28 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

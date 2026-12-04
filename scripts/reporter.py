@@ -139,6 +139,20 @@ def render_detect(text, r, source=""):
         body += "<div class='card'><h2>改写建议（前 10）</h2><ul>%s</ul></div>" % sug
     for note in (stats.get("notes") or []):
         body += "<div class='card'><span class='warn'>⚠ %s</span></div>" % esc(note)
+    _sa = r.get("sentence_attrib")
+    if _sa:
+        _mx = max((x.get("score", 0) for x in _sa), default=0)
+        _thr = max(40, _mx - 10) if _mx >= 40 else 10 ** 9
+        rows = "".join(
+            "<tr%s><td>%d</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                " class='bad'" if x.get("score", 0) >= _thr else "",
+                x.get("i", 0), x.get("score", 0), esc(x.get("level", "")),
+                esc((x.get("top") or "—")[:16]), esc(x.get("text", "")[:60]))
+            for x in _sa)
+        body += ("<div class='card'><h2>逐句归因（%d 句，原文顺序）</h2>"
+                 "<table><tr><th>#</th><th>分数</th><th>档</th><th>主导类别</th><th>句摘</th></tr>%s</table>"
+                 "<p class='meta'>句级分数=单句特征命中，密度类信号按句不触发——定位特征最密句用，"
+                 "非全文分拆分；对外表述引用全文分。</p></div>" % (len(_sa), rows))
     body += "<div class='card'>深改方法论见 style_guide；改后务必跑 verify.py 守卫完整性。</div>"
     body += _FOOT.format(ts=_now())
     return _page("风格自查报告", body)
