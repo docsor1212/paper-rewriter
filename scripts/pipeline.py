@@ -613,9 +613,30 @@ def main():
             try:
                 _reg(os.path.join(bdir, "08_体检报告.html"), "体检报告 dashboard", "--bundle")
                 with open(os.path.join(bdir, "08_体检报告.html"), "w", encoding="utf-8") as f:
+                    _sent_top = []
+                    try:
+                        _sents = [s.strip() for s in hxt_core.split_sentences(scan_new)
+                                  if len(s.strip()) >= 2][:400]
+                        _rows = []
+                        for _s in _sents:
+                            _sr = hxt_core.scan(_s, lang=None if args.lang == "auto" else args.lang,
+                                                profile=args.profile,
+                                                lexicon=getattr(args, "lexicon", None))
+                            _cats = sorted(_sr.get("categories", {}).items(),
+                                           key=lambda kv: -(kv[1]["weight"] * kv[1]["count"]))
+                            _rows.append({"i": 0, "score": _sr["score"], "level": _sr["level"],
+                                          "top": _cats[0][1]["label"] if _cats else "",
+                                          "text": _s[:60]})
+                        _rows.sort(key=lambda x: -x["score"])
+                        _sent_top = [x for x in _rows if x["score"] > 0][:15]
+                        for _k, _x in enumerate(_sent_top, 1):
+                            _x["i"] = _k
+                    except Exception:
+                        _sent_top = []
                     f.write(_rep.render_dashboard(
                         ro, rn, vr, prof, st_issues, t_issues, led,
-                        meta=os.path.basename(str(args.file or "stdin"))))
+                        meta=os.path.basename(str(args.file or "stdin")),
+                        sentences=_sent_top))
                 print("[体检报告] 08_体检报告.html 已并入自查包", file=sys.stderr)
             except Exception as e:
                 print("[提示] 体检报告写盘失败（不影响其余件）：%s" % str(e)[:80], file=sys.stderr)
