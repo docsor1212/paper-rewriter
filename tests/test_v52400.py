@@ -90,7 +90,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.24.0", hxt_core.__version__ == "5.29.0", hxt_core.__version__)
+    check("ver.5.24.0", hxt_core.__version__ == "5.30.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
     for name, anchor in (("SKILL_ZH.md", "功能状态（v%s）"), ("SKILL.md", "## Feature status (v%s)")):

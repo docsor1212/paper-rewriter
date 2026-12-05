@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **词表加载层拆分（重构一期）**（scripts/patterns_loader.py 自 hxt_core 拆出〔内置词表加载/预编译/用户守卫合并/外挂词表追加/进程内缓存单一职责〕——hxt_core 保留同名薄包装，api 契约与缓存对象共享零变化；行为等价硬闸=金标逐位+59 套件电池+缓存共享/clear 委托等价清单） | 稳定 | v5.30 |
 | **体检报告逐句排序**（pipeline --bundle 08_体检报告 dashboard 追加「特征最密句 Top15（改后稿）」表〔分数/档/主导类别/句摘+高分高亮+口径注脚〕——投稿自查包自包含深改优先级；12 件口径不变） | 稳定 | v5.29 |
 | **逐句归因进 HTML 报告**（detect --sentences --html〔单页报告追加逐句归因表：分数/档/主导类别/句摘，高分句高亮+口径注脚——CLI 零新参，复用 scan dict 的 sentence_attrib〕） | 稳定 | v5.28 |
 | **统计 CSV 与报告解读充实**（transform --stat --csv〔改动统计 CSV 导出：字符/句数/前后分/逐操作 metric,value 形态〕·faq Q17/Q18〔逐句归因口径关系+改动统计解读——报告可解释性〕·pitfalls 补句级分口径混淆条〔现 28 条〕·errors 参数互斥行补 --sentences-top/--stat） | 稳定 | v5.27 |
@@ -110,6 +111,7 @@
 | **Stats CSV & report-literacy enrichment** (transform --stat --csv 〔change-stats CSV export: char/sentence/before-after score/per-op rows in metric,value form〕 · faq Q17/Q18 〔sentence-attribution scale relation + change-digest reading — report explainability〕 · pitfalls gains sentence-score scale-confusion row 〔now 28〕 · errors mutex rows gain --sentences-top/--stat) | Stable | v5.27 |
 | **Sentence attribution in HTML** (detect --sentences --html 〔single-page report gains the per-sentence attribution table: score / level / dominant category / excerpt with dense-sentence highlight + scale note — zero new CLI flags, reuses sentence_attrib in the scan dict〕) | Stable | v5.28 |
 | **Dashboard sentence ranking** (pipeline --bundle 08 dashboard gains the「top-15 densest sentences (rewritten draft)」table 〔score/level/category/excerpt + dense highlight + scale note〕 — the submission bundle is self-contained for deep-rewrite priority; 12-item count unchanged) | Stable | v5.29 |
+| **Lexicon-loading layer split (refactor phase 1)** (scripts/patterns_loader.py extracted from hxt_core 〔single duty: built-in loading/precompile, user-guard merge, external lexicon append, in-process cache〕 — hxt_core keeps same-name thin wrappers; api contract and cache object shared with zero change; equivalence gates = golden bitwise + 59-suite battery + cache-sharing/clear-delegation checklist) | Stable | v5.30 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
