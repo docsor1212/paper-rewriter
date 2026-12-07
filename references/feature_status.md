@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **词表资产版本戳与统计**（patterns_zh/en _meta 新增 lib_version+counts〔词表代际戳〕·calibrate --stats〔双语言词表各键条目数统计+counts 与实际对账，漂移=exit 1 资产盘点闸〕·--stats 与 --coverage/--sweep 互斥） | 稳定 | v5.32 |
 | **密度阈值表拆分（重构二期）**（scripts/density.py 承载 DENSITY_THRESHOLDS 唯一定义〔纯数据单一真源〕——hxt_core 判定与 calibrate 校准共同 import 同一对象，口径/文档/校准链零变化；为 scan 主链后续拆分铺路） | 稳定 | v5.31 |
 | **词表加载层拆分（重构一期）**（scripts/patterns_loader.py 自 hxt_core 拆出〔内置词表加载/预编译/用户守卫合并/外挂词表追加/进程内缓存单一职责〕——hxt_core 保留同名薄包装，api 契约与缓存对象共享零变化；行为等价硬闸=金标逐位+59 套件电池+缓存共享/clear 委托等价清单） | 稳定 | v5.30 |
 | **体检报告逐句排序**（pipeline --bundle 08_体检报告 dashboard 追加「特征最密句 Top15（改后稿）」表〔分数/档/主导类别/句摘+高分高亮+口径注脚〕——投稿自查包自包含深改优先级；12 件口径不变） | 稳定 | v5.29 |
@@ -114,6 +115,7 @@
 | **Dashboard sentence ranking** (pipeline --bundle 08 dashboard gains the「top-15 densest sentences (rewritten draft)」table 〔score/level/category/excerpt + dense highlight + scale note〕 — the submission bundle is self-contained for deep-rewrite priority; 12-item count unchanged) | Stable | v5.29 |
 | **Lexicon-loading layer split (refactor phase 1)** (scripts/patterns_loader.py extracted from hxt_core 〔single duty: built-in loading/precompile, user-guard merge, external lexicon append, in-process cache〕 — hxt_core keeps same-name thin wrappers; api contract and cache object shared with zero change; equivalence gates = golden bitwise + 59-suite battery + cache-sharing/clear-delegation checklist) | Stable | v5.30 |
 | **Density threshold table split (refactor phase 2)** (scripts/density.py hosts the sole DENSITY_THRESHOLDS definition 〔pure-data single source〕 — scan judging and calibrate import the same object; wording/docs/calibration chain unchanged; paves the way for the scan main-chain split) | Stable | v5.31 |
+| **Lexicon asset versioning & stats** (patterns_zh/en _meta gains lib_version+counts 〔lexicon generation stamp〕 · calibrate --stats 〔per-key entry counts per language + counts-vs-actual reconciliation, drift = exit 1 asset-inventory gate〕 · exclusive with --coverage/--sweep) | Stable | v5.32 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

@@ -1,6 +1,6 @@
 ---
 name: paper-rewriter
-version: 5.31.0
+version: 5.32.0
 description: >
   Academic writing style toolkit, bilingual CN/EN: paper rewriting with AI-flavor
   self-check and style naturalization (scan reports are detection only),
@@ -43,11 +43,11 @@ and natural register — with integrity guardrails on every step.
 > (paper-polisher-pro); de-templating, model-residue cleanup, AI-flavor style
 > self-check and rewriting → this tool. Need both? Polish first, then run this pipeline.
 
-## Feature status (v5.31.0)
+## Feature status (v5.32.0)
 
 ⚠️ rows = experimental (may reject valid files; review output). **The full per-generation capability list has moved to [references/feature_status.md](references/feature_status.md)**; per-item details live in references/errors.md and topic docs. Stable highlights (all stable), grouped:
 
-- **Diagnose**: style self-check + per-section focus + --top N trim · statistical consistency --html / --csv · term drift / unification sheet · calibration evidence --coverage / threshold sweep --sweep · EN signal library v3 · guard/lexicon validate · diff · allow-list precheck --allow-list
+- **Diagnose**: style self-check + per-section focus + --top N trim · statistical consistency --html / --csv · term drift / unification sheet · calibration evidence --coverage/--sweep/--stats · EN signal library v3 · guard/lexicon validate · diff · allow-list precheck --allow-list
 - **Sentence attribution**: detect --sentences (per-sentence table) / pipeline --sentences-top (top-N in the brief); `--csv` exports the per-sentence table (i,score,level,top,hits,text); `--sentences --html report.html` embeds the attribution table (dense sentences highlighted)
 - **Deep-rewrite**: sentence-level plan with line anchors · pipeline --handoff sheets · EN/CN signal libraries v3 + density mirrors
 - **Guard**: integrity verify + prescription report · fabrication defense · exportable learned guards · graded output + --strict gate · stats --html + --fail-under score gate + --allow-list exemption file; wide terms widen exemptions - reviewing each against the original is the caller's duty

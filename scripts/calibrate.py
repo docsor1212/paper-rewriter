@@ -25,7 +25,10 @@
   python scripts/calibrate.py                 # 人读校准表
   python scripts/calibrate.py --corpus-dir tests
   python scripts/calibrate.py --json          # 机器可读
-  python scripts/calibrate.py --sweep         # 阈值网格扫描（v5.23.0）：各档位下人稿/AI
+  python scripts/calibrate.py --sweep         # 词表资产统计（v5.32.0）：双语言词表各键条目数+_meta.lib_version/counts 对账
+#   python scripts/calibrate.py --stats                 # 资产盘点口径
+
+# 阈值网格扫描（v5.23.0）：各档位下人稿/AI
                                               # 触发边际表——阈值位置的证据面，不构成检测力声明
 """
 import json
@@ -218,10 +221,57 @@ def _render_sweep(rep):
     return "\n".join(lines)
 
 
+_LEX_KEYS = ("vocabulary", "ai_freq_vocab", "term_guards",
+             "auto_fixes", "aggressive_fixes", "regex_signals")
+
+
+def _lex_stats():
+    """词表资产统计（v5.32.0）：双语言词表各键条目数+_meta.lib_version/counts
+    对账——counts 与实际不符=资产漂移（exit 1）。盘点口径，非检测力声明。"""
+    table, violations = {}, []
+    for lang in ("zh", "en"):
+        path = os.path.join(HERE, "patterns_%s.json" % lang)
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        meta = data.get("_meta") or {}
+        counts = {k: len(data.get(k) or []) for k in _LEX_KEYS if k in data}
+        declared = meta.get("counts") or {}
+        drift = {k: [declared.get(k), counts[k]] for k in counts
+                 if declared.get(k) != counts[k]}
+        table[lang] = {"lib_version": meta.get("lib_version", "未标注"),
+                       "counts": counts, "declared": declared, "drift": drift}
+        if drift:
+            violations.append("%s 词表 _meta.counts 漂移：%s（改词表须同步 counts——"
+                              "资产盘点口径）" % (lang, drift))
+        if not meta.get("lib_version"):
+            violations.append("%s 词表缺 _meta.lib_version（词表代际戳）" % lang)
+    return {"stats": True, "table": table, "violations": violations}
+
+
+def _render_lex_stats(rep):
+    lines = ["=" * 60, "词表资产统计（盘点口径，非检测力声明）", "=" * 60]
+    for lang, v in rep["table"].items():
+        lines.append("%s 词表：lib_version=%s" % (lang, v["lib_version"]))
+        for k, n in v["counts"].items():
+            mark = "" if v["declared"].get(k) == n else "  ← declared=%s" % v["declared"].get(k)
+            lines.append("  %-18s %3d%s" % (k, n, mark))
+    lines.append("-" * 60)
+    if rep["violations"]:
+        lines.append("LEX_STATS_FAIL（%d 项）:" % len(rep["violations"]))
+        lines.extend("  - " + x for x in rep["violations"])
+    else:
+        lines.append("LEX_STATS_OK（counts 与实际一致——资产对账成立）")
+    return "\n".join(lines)
+
+
 def main():
     argv = sys.argv[1:]
     coverage = "--coverage" in argv
     sweep = "--sweep" in argv
+    stats_flag = "--stats" in argv
+    if stats_flag and (coverage or sweep):
+        print("错误: --stats 与 --coverage/--sweep 互斥", file=sys.stderr)
+        sys.exit(2)
     if coverage and sweep:
         print("错误: --coverage 与 --sweep 互斥（词表覆盖统计 vs 阈值网格扫描，二选一）",
               file=sys.stderr)
@@ -295,6 +345,13 @@ def main():
             print(json.dumps(rep, ensure_ascii=False, indent=1))
         else:
             print(_render_sweep(rep))
+        sys.exit(1 if rep["violations"] else 0)
+    if stats_flag:
+        rep = _lex_stats()
+        if as_json:
+            print(json.dumps(rep, ensure_ascii=False, indent=1))
+        else:
+            print(_render_lex_stats(rep))
         sys.exit(1 if rep["violations"] else 0)
     try:
         rep = calibrate(cdir)

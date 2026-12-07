@@ -94,7 +94,7 @@ def test_wiring():
     en = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
     check("w.ZH诊断行sweep", "--coverage/--sweep" in zh and "validate·diff" in zh)
     check("w.ZH速查sweep", "阈值扫描**：`calibrate --sweep`" in zh)
-    check("w.EN诊断行sweep", "--coverage / threshold sweep --sweep" in en and "validate · diff" in en)
+    check("w.EN诊断行sweep（v5.32 代际放宽：简写形态）", "--coverage/--sweep" in en and "validate · diff" in en)
     check("w.EN速查sweep", "**Threshold sweep**" in en)
     cal = open(os.path.join(ROOT, "references/calibration.md"), encoding="utf-8").read()
     check("w.calibration用法", "--sweep" in cal and "六档" in cal)
@@ -105,7 +105,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.23.0", hxt_core.__version__ == "5.31.0", hxt_core.__version__)
+    check("ver.5.23.0", hxt_core.__version__ == "5.32.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()

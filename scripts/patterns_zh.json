@@ -2,7 +2,16 @@
  "_meta": {
   "name": "patterns_zh",
   "source": "2026 中文互联网 AI 写作特征 + 学术八股 + 翻译腔研究；词表带 alt=改写建议",
-  "notes": "中文机器腔 = 黑话密度 + 八股结构 + 节奏均匀；学术八股人写论文也有，故权重偏低、看密度不看单点。"
+  "notes": "中文机器腔 = 黑话密度 + 八股结构 + 节奏均匀；学术八股人写论文也有，故权重偏低、看密度不看单点。",
+  "lib_version": "5.32.0",
+  "counts": {
+   "vocabulary": 65,
+   "ai_freq_vocab": 8,
+   "term_guards": 16,
+   "auto_fixes": 12,
+   "aggressive_fixes": 0,
+   "regex_signals": 9
+  }
  },
  "model_artifacts": [
   {
