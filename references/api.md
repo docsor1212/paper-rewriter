@@ -39,6 +39,7 @@ import hxt_core
 - `text`：str，待扫文本（必填）
 - `lang`：`"zh"|"en"|"mix"|None`——None 时自动检测
 - `profile`：`"academic"`（默认，论文口径）| `"general"`（八股/公文信号 ×0.4）
+> 实现位置（v5.30）：词表加载/缓存/外挂词表合并拆至 `scripts/patterns_loader.py`；密度阈值表（v5.31）拆至 `scripts/density.py`（纯数据单一真源，`hxt_core.DENSITY_THRESHOLDS` 引用不变）。
 > 实现位置（v5.30）：词表加载/缓存/外挂词表合并拆至 `scripts/patterns_loader.py`；`hxt_core.load_patterns/clear_pattern_cache` 为同名薄包装——api 契约不变。
 
 - 返回：`{"score": int 0-100, "level": "低|中|高|极高", "critical_hit": bool,

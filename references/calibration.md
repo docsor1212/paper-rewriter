@@ -7,7 +7,7 @@
 ## 阈值单一真源
 
 五个密度信号（em-dash 过载/段落开头均匀化/「——」滥用/段落开头公式化/AI 高频软词堆叠）的阈值
-**只存在于一处**：`scripts/hxt_core.py` 的 `DENSITY_THRESHOLDS` 常量表——评分器
+**只存在于一处**：`scripts/hxt_core.py` 的 ``DENSITY_THRESHOLDS`（v5.31 起定义于 `scripts/density.py`）` 常量表——评分器
 `scan()` 与校准工具 `calibrate.py` 共用同一张表，不存在第二处字面量。改表即同时
 改变运行时评分与校准报告，两者永不脱节。
 

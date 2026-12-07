@@ -21,6 +21,7 @@ MARKERS = [
     ("v5.26 统计批量CSV", "scripts/check_stats.py", "批量汇总 CSV 已写入"),
     ("v5.27 统计CSV导出", "scripts/transform.py", "改动统计 CSV 已写入"),
     ("v5.30 词表加载层拆分", "scripts/patterns_loader.py", "行为等价重构一期"),
+    ("v5.31 密度阈值表拆分", "scripts/density.py", "纯数据单一真源"),
     ("v5.8 处方进包", "scripts/pipeline.py", "11_守卫处方"),
     ("v5.8 渲染抽取", "scripts/verify.py", "def render_report_html"),
     ("v5.9 阈值真源", "scripts/hxt_core.py", "DENSITY_THRESHOLDS"),

@@ -9,7 +9,7 @@
   沉淀反应）不误报。朴素词表会把它们当机器腔特征，这是本引擎的核心差异化。
 """
 
-__version__ = "5.30.0"
+__version__ = "5.31.0"
 
 import json
 import os
@@ -1147,19 +1147,9 @@ SCAN_TIME_BUDGET = 120.0  # 秒
 
 # ── 密度信号阈值单一真源（v5.9.0 常量化：calibrate.py 与 scan 共用此表，
 # 校准报告的阈值即运行时阈值——不存在第二处字面量）──
-DENSITY_THRESHOLDS = {
-    # key: (stats 密度键, 触发下限, 最低命中数, 规模门槛 stats 键, 规模门槛值, 说明)
-    "en_dash":      ("em_dash_density", 5.0, 3, "words_en", 400, "em_dash_count",
-                     "em-dash/千词 ≥5 且全文 ≥3 处（≥400 词启用；正常学术 <1）"),
-    "en_paraopen":  ("para_open_ratio", 0.40, 3, None, None, "para_open_hits",
-                     "框架化副词开头段落占比 ≥40% 且 ≥3 段（≥5 段启用）"),
-    "zh_dash":      ("zh_dash_density", 4.0, 3, "zh_chars", 400, "zh_dash_count",
-                     "「——」/千字 ≥4 且全文 ≥3 处（≥400 字启用；正常学术 <1）"),
-    "zh_paraopen":  ("zh_para_open_ratio", 0.40, 3, None, None, "zh_para_open_hits",
-                     "公式词开头段落占比 ≥40% 且 ≥3 段（≥5 段启用）"),
-    "zh_aifreq":    ("zh_aifreq_density", 10.0, 3, "zh_chars", 400, "zh_aifreq_count",
-                     "AI 高频软词/千字 ≥10 且 ≥3 处（≥400 字启用；单次出现属正当行文，堆叠才是信号）"),
-}
+# v5.31.0 重构二期：密度阈值表拆至 density.py（纯数据单一真源；
+# 本模块与 calibrate 共同 import 同一对象——口径与引用零变化）
+from density import DENSITY_THRESHOLDS
 
 
 def scan(text, lang=None, profile="academic", source_ext="",
