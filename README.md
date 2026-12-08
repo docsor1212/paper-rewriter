@@ -2,7 +2,13 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/docsor1212/paper-rewriter?style=social&label=Star)](https://github.com/docsor1212/paper-rewriter)
 
-> **Current: v5.32.0** — see `scripts/hxt_core.py` (`__version__`) and per-release notes on the GitHub Releases page; in-package verification: `python scripts/selfcheck.py`.
+> **Recent highlights (v5.22-v5.32)**: per-sentence attribution (`detect --sentences`,
+`--sentences --html`, CSV export), threshold sweep + lexicon diff (`calibrate --sweep`,
+`learn_guards diff`), change stats (`transform --stat`), allow-list precheck, dashboard
+sentence ranking, and an internal modularization (patterns_loader / density) with
+bitwise-equivalent behavior.
+
+> **Current: v5.33.0** — see `scripts/hxt_core.py` (`__version__`) and per-release notes on the GitHub Releases page; in-package verification: `python scripts/selfcheck.py`.
 
 Bilingual (CN/EN) style naturalization for academic & medical writing: find stiff,
 templated or machine-flavored patterns, clean mechanical debris, revise for clarity
