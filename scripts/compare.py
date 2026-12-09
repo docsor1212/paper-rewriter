@@ -47,6 +47,9 @@ def main():
                     help="academic=论文口径（默认）；general=非学术文本")
     ap.add_argument("--html", help="生成单文件 HTML 对照报告（含逐句 diff）到此路径")
     ap.add_argument("--csv", help="逐句对照 CSV 导出（v5.17.0：tag,原文,改稿,行号——机器消费）")
+    ap.add_argument("--stat", action="store_true",
+                    help="人读对比统计速览（v5.35.0：分数变化+消除类别 Top+守卫判定+句数差；"
+                         "替代缺省人类报告；与 --html/--csv 并用互不干扰）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--exit-verdict", action="store_true",
                     help="自动化集成（CI/agent 管线；大文件分块降级时 exit 2=部分覆盖不判干净，"
@@ -124,6 +127,36 @@ def main():
         except OSError as e:
             print("错误: 无法写入 %s（%s）" % (args.csv, e), file=sys.stderr)
             sys.exit(2)
+
+    if getattr(args, "stat", False):
+        # 干净差集（_delta 是双向混算历史形态——正差负差同列，不适合正负分列展示）
+        removed = sorted(((c["label"], c["count"] - rn["categories"].get(cid, {}).get("count", 0))
+                          for cid, c in ro["categories"].items()
+                          if c["count"] - rn["categories"].get(cid, {}).get("count", 0) > 0),
+                         key=lambda x: -x[1])
+        added = sorted(((c["label"], c["count"] - ro["categories"].get(cid, {}).get("count", 0))
+                        for cid, c in rn["categories"].items()
+                        if c["count"] - ro["categories"].get(cid, {}).get("count", 0) > 0),
+                       key=lambda x: -x[1])
+        print("== 对比统计 ==")
+        print("特征分: %d[%s] → %d[%s]（%+d）" % (
+            ro["score"], ro["level"], rn["score"], rn["level"],
+            rn["score"] - ro["score"]))
+        print("句数: %d → %d | 完整性: %s" % (
+            ro["sentences"], rn["sentences"],
+            "PASS ✓" if vr["ok"] else "FAIL ✗（%d 项违规，先修再交）" % len(vr["violations"])))
+        if removed:
+            print("已消除特征 Top:")
+            for c, n in removed[:5]:
+                print("  - %s ×%d" % (c, n))
+        if added:
+            print("新增特征（守卫/注意）:")
+            for c, n in added[:5]:
+                print("  + %s ×%d" % (c, n))
+        if not removed and not added:
+            print("类别面无变化（分数差异来自权重/密度）")
+        print("口径: 完整性守卫是交付红线——改写后必须 PASS 才算完成。")
+        sys.exit(0)
 
     if args.json:
         print(json.dumps({

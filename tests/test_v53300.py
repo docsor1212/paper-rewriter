@@ -29,7 +29,7 @@ def test_wiring():
     check("w.EN升序", env == sorted(env, key=key), str(env[-3:]))
 
 def test_version():
-    check("ver.5.33.0", hxt_core.__version__ == "5.34.0", hxt_core.__version__)
+    check("ver.5.33.0", hxt_core.__version__ == "5.35.0", hxt_core.__version__)
 
 def main():
     for fn in (test_docs, test_wiring, test_version):

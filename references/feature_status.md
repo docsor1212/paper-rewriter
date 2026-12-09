@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **对比统计速览**（compare --stat〔人读对比摘要：分数变化/句数/完整性判定/已消除与新增特征分列〔干净差集——绕开历史双向混算 _delta〕；与 --html/--csv 并用互不干扰〕） | 稳定 | v5.35 |
 | **归因过滤与术语报告 HTML**（detect --sentences --min-score N〔人读表只列 ≥分数句——长文聚焦；JSON 恒全量契约不变〕·check_terms --html〔术语一致性单页 HTML 报告，与 --report/--unify 互斥〕） | 稳定 | v5.34 |
 | **文档纵深与 README 刷新**（best_practices 场景 8〔逐句归因驱动深改工作流〕·README Recent highlights 节〔v5.22-v5.32 能力速览〕·pitfalls 补资产盘点口径与内部模块边界两条） | 稳定 | v5.33 |
 | **词表资产版本戳与统计**（patterns_zh/en _meta 新增 lib_version+counts〔词表代际戳〕·calibrate --stats〔双语言词表各键条目数统计+counts 与实际对账，漂移=exit 1 资产盘点闸〕·--stats 与 --coverage/--sweep 互斥） | 稳定 | v5.32 |
@@ -120,6 +121,7 @@
 | **Lexicon asset versioning & stats** (patterns_zh/en _meta gains lib_version+counts 〔lexicon generation stamp〕 · calibrate --stats 〔per-key entry counts per language + counts-vs-actual reconciliation, drift = exit 1 asset-inventory gate〕 · exclusive with --coverage/--sweep) | Stable | v5.32 |
 | **Doc depth & README refresh** (best_practices scenario 8 〔attribution-driven deep-rewrite workflow〕 · README Recent highlights section 〔v5.22-v5.32 at a glance〕 · pitfalls gains asset-inventory scope + internal-module boundary rows) | Stable | v5.33 |
 | **Attribution filter & terms HTML** (detect --sentences --min-score N 〔human table lists only sentences at/above the score — long-doc focus; JSON stays full-quantity〕 · check_terms --html 〔single-page HTML consistency report; exclusive with --report/--unify〕) | Stable | v5.34 |
+| **Compare stats digest** (compare --stat 〔human-readable diff summary: score delta / sentences / integrity verdict / removed-vs-added categories in clean columns — computed independently of the legacy two-way mixed _delta; composable with --html/--csv〕) | Stable | v5.35 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

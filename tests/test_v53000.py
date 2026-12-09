@@ -47,7 +47,7 @@ def test_wiring():
     check("w.markers指loader", '"scripts/patterns_loader.py"' in mk)
 
 def test_version():
-    check("ver.5.30.0", hxt_core.__version__ == "5.34.0", hxt_core.__version__)
+    check("ver.5.30.0", hxt_core.__version__ == "5.35.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
