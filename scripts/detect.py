@@ -63,6 +63,8 @@ def main():
                          "句级分数=单句特征命中，与全文分口径不同，用于定位特征最密句）")
     _g_common.add_argument("--top", type=int, default=0, metavar="N",
                     help="只输出权重×命中数排序的前 N 类命中（0=全部，缺省）——大文件快速浏览")
+    _g_adv.add_argument("--min-score", type=int, default=0, metavar="分数",
+                        help="逐句归因表只列 ≥ 分数的句子（v5.34.0，长文聚焦；0=全部；-j JSON 恒全量）")
     _g_adv.add_argument("--csv", metavar="文件",
                     help="批量汇总 CSV 导出（v5.19.0，配 --batch：文件/评分/档位/语言/单元数）")
     _g_adv.add_argument("--raw-markdown", action="store_true",
@@ -563,6 +565,9 @@ def main():
                   "长文建议先按章节拆分）" % (_cap, len(_sents), _cap), file=sys.stderr)
         if getattr(args, "sentences", False):
             r["sentence_attrib"] = sent_rows
+        _minsc = getattr(args, "min_score", 0) or 0
+        if _minsc and sent_rows:
+            sent_rows = [x for x in sent_rows if x["score"] >= _minsc]  # 人读表按过滤展示；JSON 上方已存全量
         if getattr(args, "csv", None):
             import csv as _csv
             try:

@@ -244,6 +244,7 @@ def main():
                     help="列出全部域包及对数后退出")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--report", help="生成 markdown 一致性报告")
+    ap.add_argument("--html", help="生成单页 HTML 一致性报告（v5.34.0，打印友好；与 --report/--unify 互斥）")
     ap.add_argument("--unify", help="生成术语统一稿到此路径（v4.4.0）：每组统一为"
                                     "出现最多的变体，逐处替换计数全部透出；输出"
                                     ".docx 后缀即回写 Word。统一稿是建议产物，"
@@ -266,6 +267,8 @@ def main():
         ap.error("--unify 暂只支持单文件模式（--batch 请逐文件处理）")
     if args.unify and not args.file:
         ap.error("--unify 需要待检文档")
+    if getattr(args, "html", None) and (args.report or args.unify):
+        ap.error("--html 与 --report/--unify 互斥（单页 HTML 与 markdown 报告二选一）")
     if args.unify and args.report:
         ap.error("--unify 与 --report 互斥（统一稿运行自带替换清单；"
                  "要 markdown 报告请分开两次跑）")
@@ -482,6 +485,19 @@ def main():
         print(json.dumps({"inconsistencies": results, "total": len(results)},
                          ensure_ascii=False, indent=2))
         sys.exit(0)
+
+    if getattr(args, "html", None):
+        md = build_report(results, source=args.file)
+        import reporter as _rep
+        body = "<div class='card'><h1>术语一致性报告</h1><p class='meta'>%s</p></div>" % _rep.esc(args.file or "(stdin)")
+        body += "<div class='card'><pre style='white-space:pre-wrap'>%s</pre></div>" % _rep.esc(md)
+        try:
+            with open(args.html, "w", encoding="utf-8") as hf:
+                hf.write(_rep._page("术语一致性报告", body) + _rep._FOOT.format(ts=_rep._now()))
+            print("HTML 报告已写入 %s" % args.html, file=sys.stderr)
+        except OSError as e:
+            print("错误: 无法写入 %s（%s）" % (args.html, e), file=sys.stderr)
+            sys.exit(2)
 
     if args.report:
         md = build_report(results, source=args.file)

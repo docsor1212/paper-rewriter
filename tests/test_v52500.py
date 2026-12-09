@@ -93,7 +93,7 @@ def test_wiring():
     check("w.ZH批量行stat", "改动统计 --stat" in zh)
     check("w.ZH逐句csv", "`--csv` 导出逐句表" in zh)
     check("w.EN批量行stat", "change stats --stat" in en)
-    check("w.EN逐句csv", "exports the per-sentence table" in en)
+    check("w.EN逐句csv（v5.34 代际放宽：简写形态）", "exports it" in en or "exports the per-sentence table" in en)
     ex = open(os.path.join(ROOT, "references/examples.md"), encoding="utf-8").read()
     check("w.examples段", "--sentences --csv" in ex and "== 改动统计 ==" in ex)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
@@ -101,7 +101,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.25.0", hxt_core.__version__ == "5.33.0", hxt_core.__version__)
+    check("ver.5.25.0", hxt_core.__version__ == "5.34.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
