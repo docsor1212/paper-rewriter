@@ -54,7 +54,7 @@ def test_batch_fail_under():
         check("bf.阈值101 exit0", r2.returncode == 0, "rc=%s" % r2.returncode)
 
 def test_version():
-    check("ver.5.21.0", hxt_core.__version__ == "5.35.0", hxt_core.__version__)
+    check("ver.5.21.0", hxt_core.__version__ == "5.36.0", hxt_core.__version__)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
     check("doc.fs521", fs.count("v5.21") >= 2)
 

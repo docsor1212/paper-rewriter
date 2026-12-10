@@ -60,7 +60,7 @@ def test_wiring():
     check("w.EN升序", env == sorted(env, key=key), str(env[-3:]))
 
 def test_version():
-    check("ver.5.34.0", hxt_core.__version__ == "5.35.0", hxt_core.__version__)
+    check("ver.5.34.0", hxt_core.__version__ == "5.36.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

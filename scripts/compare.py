@@ -128,6 +128,9 @@ def main():
             print("错误: 无法写入 %s（%s）" % (args.csv, e), file=sys.stderr)
             sys.exit(2)
 
+    import voice as _voice
+    _vr = _voice.voice_retention(orig, new)
+
     if getattr(args, "stat", False):
         # 干净差集（_delta 是双向混算历史形态——正差负差同列，不适合正负分列展示）
         removed = sorted(((c["label"], c["count"] - rn["categories"].get(cid, {}).get("count", 0))
@@ -155,6 +158,11 @@ def main():
                 print("  + %s ×%d" % (c, n))
         if not removed and not added:
             print("类别面无变化（分数差异来自权重/密度）")
+        print("作者声音保持: %s（句长漂移 %.2f | 多样性比 %.2f | 句首相似 %.2f）"
+              % (_vr["grade"], _vr["drift_len"], _vr["ttr_ratio"], _vr["opener_sim"]))
+        if _vr["flags"]:
+            print("  ⚠ " + "；".join(_vr["flags"]))
+        print("  " + _vr["note"])
         print("口径: 完整性守卫是交付红线——改写后必须 PASS 才算完成。")
         sys.exit(0)
 
@@ -163,6 +171,7 @@ def main():
             "mode": mode,
             "before": {k: ro[k] for k in ("score", "level", "lang", "units", "sentences")},
             "after": {k: rn[k] for k in ("score", "level", "lang", "units", "sentences")},
+            "voice_retention": _vr,
             "categories_removed": _delta(ro["categories"], rn["categories"]),
             "verify": vr,
             **({"degraded": {"original": _deg_o, "rewrite": _deg_n}} if (_deg_o or _deg_n) else {}),
