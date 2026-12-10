@@ -65,7 +65,7 @@ def test_wiring():
     zh = open(os.path.join(ROOT, "SKILL_ZH.md"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
     check("w.ZH交付行", "体检报告（含特征最密句 Top15）" in zh)
-    check("w.EN交付行", "dashboard (with top densest sentences)" in en)
+    check("w.EN交付行（v5.37 代际放宽：括号改内嵌）", "dashboard with top densest sentences" in en)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
     check("w.fs双语", fs.count("| v5.29 |") >= 1 and fs.count("| Stable | v5.29 |") >= 1)
     key = lambda s: tuple(int(x) for x in s.split("."))
@@ -76,7 +76,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.29.0", hxt_core.__version__ == "5.36.0", hxt_core.__version__)
+    check("ver.5.29.0", hxt_core.__version__ == "5.37.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

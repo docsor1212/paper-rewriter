@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **行为回归基准 goldset**（references/goldset/ 六篇自写合成基准文本+输出快照随包〔score/level/lang/critical_hit/top3 类别逐字段对账〕·goldset_check --update〔故意变更后快照重登记+git diff 审阅流程〕——任何安装可复验评分行为一致；如实口径=行为可复验非检测力证据；漂移实测（删词表词→逐字段指认红）） | 稳定 | v5.37 |
 | **作者声音保持度**（scripts/voice.py 三指标纯函数〔句长分布漂移/词汇多样性比/句首二元组 Jaccard+三档判级：保持/轻微漂移/明显漂移——「分数降了声音也要还在」；短文本不判级如实降级〕——compare --stat/--json voice_retention 与 stylecheck --compare 同源输出） | 稳定 | v5.36 |
 | **对比统计速览**（compare --stat〔人读对比摘要：分数变化/句数/完整性判定/已消除与新增特征分列〔干净差集——绕开历史双向混算 _delta〕；与 --html/--csv 并用互不干扰〕） | 稳定 | v5.35 |
 | **归因过滤与术语报告 HTML**（detect --sentences --min-score N〔人读表只列 ≥分数句——长文聚焦；JSON 恒全量契约不变〕·check_terms --html〔术语一致性单页 HTML 报告，与 --report/--unify 互斥〕） | 稳定 | v5.34 |
@@ -124,6 +125,7 @@
 | **Attribution filter & terms HTML** (detect --sentences --min-score N 〔human table lists only sentences at/above the score — long-doc focus; JSON stays full-quantity〕 · check_terms --html 〔single-page HTML consistency report; exclusive with --report/--unify〕) | Stable | v5.34 |
 | **Compare stats digest** (compare --stat 〔human-readable diff summary: score delta / sentences / integrity verdict / removed-vs-added categories in clean columns — computed independently of the legacy two-way mixed _delta; composable with --html/--csv〕) | Stable | v5.35 |
 | **Voice retention metrics** (scripts/voice.py three pure functions 〔sentence-length drift / TTR ratio / opener-bigram Jaccard + three-grade verdict: retained/slightly drifted/clearly drifted — 「the score drops, the voice stays」; short texts honestly skip grading〕 — one source feeding compare --stat/--json voice_retention and stylecheck --compare) | Stable | v5.36 |
+| **Behavioral regression goldset** (references/goldset/ six in-house synthetic texts + shipped output snapshots 〔score/level/lang/critical_hit/top-3 categories field-by-field〕 · goldset_check --update 〔deliberate-change re-registration + git diff review flow〕 — any install can verify scoring behavior consistency; honest scope = behavioral reproducibility, not detection evidence; drift drill verified 〔removing a lexicon word → field-named red〕) | Stable | v5.37 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

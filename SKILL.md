@@ -1,6 +1,6 @@
 ---
 name: paper-rewriter
-version: 5.36.0
+version: 5.37.0
 description: >
   Academic writing style toolkit, bilingual CN/EN: paper rewriting with AI-flavor
   self-check and style naturalization (scan reports are detection only),
@@ -43,7 +43,7 @@ and natural register — with integrity guardrails on every step.
 > (paper-polisher-pro); de-templating, model-residue cleanup, AI-flavor style
 > self-check and rewriting → this tool. Need both? Polish first, then run this pipeline.
 
-## Feature status (v5.36.0)
+## Feature status (v5.37.0)
 
 ⚠️ rows = experimental (may reject valid files; review output). **The full per-generation capability list has moved to [references/feature_status.md](references/feature_status.md)**; per-item details live in references/errors.md and topic docs. Stable highlights (all stable), grouped:
 
@@ -53,7 +53,8 @@ and natural register — with integrity guardrails on every step.
 - **Deep-rewrite**: sentence-level plan with line anchors · pipeline --handoff sheets · EN/CN signal libraries v3 + density mirrors
 - **Guard**: integrity verify + prescription report · fabrication defense · exportable learned guards · graded output + --strict gate · stats --html + --fail-under score gate + --allow-list exemption file; wide terms widen exemptions - reviewing each against the original is the caller's duty
 - **Batch**: resume / concurrency isolation · worksheet + stats card · revision records · cleanup preview --dry-run · automation gates --exit-verdict/--ci/--fail-under · batch cleanup --batch/--summary/--csv · change stats --stat / --csv
-- **Deliver**: 12-item submission bundle with write-manifest self-evidence · dashboard (with top densest sentences) + compare sheets · docx write-back · print-friendly reports · in-package selfcheck (dual-form adaptive) · external lexicon (--lexicon, shared across skills)
+- **Deliver**: 12-item bundle (write-manifest · dashboard with top densest sentences ·
+  compare sheets · docx write-back · print-friendly) · in-package selfcheck (dual-form adaptive) · regression goldset (`goldset_check`) · external lexicon (--lexicon, shared across skills)
 
 | Capability | Status | Since |
 |---|---|---|
@@ -127,10 +128,9 @@ python scripts/pipeline.py draft.txt -o out.txt --terms terms.txt
 - **Threshold sweep**: `calibrate --sweep` grids each density threshold at
   0.4x-1.5x and reports human/AI trigger counts per step (evidence surface for
   threshold placement; AI counts are recorded, not judged)
-- **Sentence attribution**: `detect draft.txt --sentences` prints per-sentence
-  score / dominant category / excerpt in reading order; `-j` adds `sentence_attrib[]`
-  (single-sentence hits, a different scale from the full-text score). Pipeline variant:
-  `pipeline draft.txt -o out.txt --sentences-top 3` puts top-N densest sentences in the brief
+- **Sentence attribution**: `detect --sentences` prints per-sentence score / category /
+  excerpt; `-j` adds `sentence_attrib[]` (single-sentence hits, ≠ full-text scale).
+  Pipeline variant: `pipeline draft.txt -o out.txt --sentences-top 3`
 - **Visualization / batch**: `--html report.html` on detect/pipeline/compare for a
   self-contained report (compare adds sentence-level diff); `--batch dir` scans a
   whole directory (pipeline writes a CSV; the batch `-o` summary stays CSV — no
