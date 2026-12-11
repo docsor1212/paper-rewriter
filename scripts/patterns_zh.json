@@ -5,9 +5,9 @@
   "notes": "中文机器腔 = 黑话密度 + 八股结构 + 节奏均匀；学术八股人写论文也有，故权重偏低、看密度不看单点。",
   "lib_version": "5.32.0",
   "counts": {
-   "vocabulary": 65,
+   "vocabulary": 73,
    "ai_freq_vocab": 8,
-   "term_guards": 16,
+   "term_guards": 18,
    "auto_fixes": 12,
    "aggressive_fixes": 0,
    "regex_signals": 9
@@ -477,6 +477,54 @@
    "alt": "着力论述 / 详细分析",
    "weight": 0.9,
    "fam": "officialese"
+  },
+  {
+   "w": "贯彻落实",
+   "alt": "执行／落实",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "提高站位",
+   "alt": "（学术语境建议删除，或改为「从更高视角」）",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "压实责任",
+   "alt": "明确职责",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "落到实处",
+   "alt": "付诸实施",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "强化担当",
+   "alt": "承担相应职责",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "精准施策",
+   "alt": "有针对性的措施",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "再上新台阶",
+   "alt": "进一步提升",
+   "weight": 1.5,
+   "fam": "officialese"
+  },
+  {
+   "w": "短板弱项",
+   "alt": "薄弱环节",
+   "weight": 1.5,
+   "fam": "officialese"
   }
  ],
  "term_guards": [
@@ -769,6 +817,26 @@
     "来自"
    ],
    "allow_after": []
+  },
+  {
+   "term": "贯彻落实",
+   "allow_before": [
+    "《",
+    "按照《",
+    "根据《"
+   ],
+   "allow_after": [
+    "《"
+   ]
+  },
+  {
+   "term": "落到实处",
+   "allow_before": [
+    "《"
+   ],
+   "allow_after": [
+    "《"
+   ]
   }
  ],
  "regex_signals": [

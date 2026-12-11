@@ -1,7 +1,7 @@
 {
  "_meta": {
   "note": "行为回归基准快照（非检测力证据）；语料=自写合成文本",
-  "engine_version": "5.36.0"
+  "engine_version": "5.38.0"
  },
  "case_en_academic_clean.txt": {
   "snapshot": {
@@ -85,14 +85,14 @@
  },
  "case_zh_officialese.txt": {
   "snapshot": {
-   "score": 8,
-   "level": "低",
+   "score": 100,
+   "level": "极高",
    "lang": "zh",
    "critical_hit": false,
    "top_categories": [
     {
      "id": "zh_jargon",
-     "count": 1
+     "count": 9
     }
    ]
   }

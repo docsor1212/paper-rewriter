@@ -8,7 +8,7 @@
 sentence ranking, and an internal modularization (patterns_loader / density) with
 bitwise-equivalent behavior.
 
-> **Current: v5.38.0** — see `scripts/hxt_core.py` (`__version__`) and per-release notes on the GitHub Releases page; in-package verification: `python scripts/selfcheck.py`.
+> **Current: v5.39.0** — see `scripts/hxt_core.py` (`__version__`) and per-release notes on the GitHub Releases page; in-package verification: `python scripts/selfcheck.py`.
 
 Bilingual (CN/EN) style naturalization for academic & medical writing: find stiff,
 templated or machine-flavored patterns, clean mechanical debris, revise for clarity
