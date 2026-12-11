@@ -39,7 +39,7 @@ def test_wiring():
     check("w.ZH能力行", "对比统计速览 --stat" in zh)
 
 def test_version():
-    check("ver.5.35.0", hxt_core.__version__ == "5.37.0", hxt_core.__version__)
+    check("ver.5.35.0", hxt_core.__version__ == "5.38.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
