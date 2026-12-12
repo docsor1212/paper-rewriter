@@ -368,6 +368,9 @@ def main():
     ap.add_argument("--strict", action="store_true",
                     help="警告升级：任何 warning（如新增句子）也判失败 exit 1"
                          "（缺省警告不拦停，仅人工核对；分级表见 references/errors.md）")
+    ap.add_argument("--md", metavar="文件",
+                    help="守卫处方 markdown 报告（v5.41.0）：与 --html 同数据源的 markdown 形态——"
+                         "粘贴进审稿回复/工单用")
     ap.add_argument("--html", help="守卫处方报告（v5.7.0）：单页 HTML——PASS 简洁卡/"
                     "FAIL 违规类别+原句锚点+怎么修+修复三步，可直接呈导师/编辑")
     ap.add_argument("--version", action="version", version="%(prog)s " + hxt_core.__version__)
@@ -430,6 +433,29 @@ def main():
         with open(args.html, "w", encoding="utf-8") as hf:
             hf.write(render_report_html(r, remedies, terms_flag=bool(args.terms)))
         print("守卫处方报告已写入 %s" % args.html, file=sys.stderr)
+    if getattr(args, "md", None):
+        lines = ["# 守卫判定报告", "",
+                 "- 判定: **%s**" % ("PASS" if r.get("ok") else "FAIL"),
+                 "- 违规 %d 项 / 告警 %d 项" % (
+                     len(r.get("violations", [])), len(r.get("warnings", []))),
+                 ""]
+        for v in r.get("violations", []):
+            lines.append("- ✗ [%s] %s" % (v.get("check"), v.get("detail")))
+            _rem = next((x for x in remedies if x.get("check") == v.get("check")
+                         and not x.get("warning")), None)
+            if _rem:
+                lines.append("  - 怎么修: %s" % _rem.get("remedy"))
+        for w in r.get("warnings", []):
+            lines.append("- ⚠ [%s] %s" % (w.get("check"), w.get("detail")))
+        lines.append("")
+        lines.append("> 完整性守卫是交付红线——修复后重跑至 PASS。")
+        try:
+            with open(args.md, "w", encoding="utf-8") as mf:
+                mf.write("\n".join(lines) + "\n")
+            print("守卫 markdown 报告已写入 %s" % args.md, file=sys.stderr)
+        except OSError as e:
+            print("错误: 无法写入 %s（%s）" % (args.md, e), file=sys.stderr)
+            sys.exit(2)
     if args.json:
         r["remedies"] = remedies
         print(json.dumps(r, ensure_ascii=False, indent=2))

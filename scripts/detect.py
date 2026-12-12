@@ -411,6 +411,16 @@ def main():
         r["section"] = {"key": key, "chars": len(seg), "span": [s0, e0],
                         "note": "章节专项：仅本节独立诊断（审稿人第一眼重点节）；"
                                 "全文总分跑不带 --section 的 detect"}
+        if getattr(args, "html", None):
+            import reporter
+            try:
+                with open(args.html, "w", encoding="utf-8") as hf:
+                    hf.write(reporter.render_detect(seg, r, source="%s · %s 节"
+                             % (args.file or "(stdin)", key)))
+            except OSError as e:
+                print("错误: 无法写入 %s（%s）" % (args.html, e), file=sys.stderr)
+                sys.exit(2)
+            print("章节 HTML 报告已写入 %s" % args.html, file=sys.stderr)
         if args.json:
             print(json.dumps(r, ensure_ascii=False, indent=2))
             if args.exit_verdict:
