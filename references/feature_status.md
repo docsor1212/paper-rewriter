@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **批量管线单页汇总**（pipeline --batch --html〔逐文件 前后分/完整性/长度差 表格，FAIL/错误行高亮——与汇总 CSV 互补；pipeline 侧补齐 detect 同款〕） | 稳定 | v5.40 |
 | **公文腔词族扩容**（词表 +8 行政文风词〔贯彻落实/提高站位/压实责任/落到实处 等〕·书名号正当引用守卫〔贯彻落实《意见》类豁免——allow_after 方向修正实战〕·goldset 故意变更流程首跑〔变更前逐字段红→--update→diff 审阅〕——自有基准驱动开发首例） | 稳定 | v5.39 |
 | **确定性深改扩容**（句首套话表 +8 词〔总体来看/整体而言/毋庸置疑/不言而喻 等〕·被字滥用弱化〔「被广泛使用」→「广泛使用」，副词白名单限制误伤面〕·边界如实声明：「对 X 进行了 Y」类冗余动词框架重组涉及宾语语序变换，机械替换会生病句——不做确定性转换，属 agent 深改层） | 稳定 | v5.38 |
 | **行为回归基准 goldset**（references/goldset/ 六篇自写合成基准文本+输出快照随包〔score/level/lang/critical_hit/top3 类别逐字段对账〕·goldset_check --update〔故意变更后快照重登记+git diff 审阅流程〕——任何安装可复验评分行为一致；如实口径=行为可复验非检测力证据；漂移实测（删词表词→逐字段指认红）） | 稳定 | v5.37 |
@@ -130,6 +131,7 @@
 | **Behavioral regression goldset** (references/goldset/ six in-house synthetic texts + shipped output snapshots 〔score/level/lang/critical_hit/top-3 categories field-by-field〕 · goldset_check --update 〔deliberate-change re-registration + git diff review flow〕 — any install can verify scoring behavior consistency; honest scope = behavioral reproducibility, not detection evidence; drift drill verified 〔removing a lexicon word → field-named red〕) | Stable | v5.37 |
 | **Deterministic deep-rewrite expansion** (opener boilerplate +8 〔总体来看/整体而言/毋庸置疑/不言而喻 etc〕 · passive-被 reduction 〔「被广泛使用」→「广泛使用」, adverb whitelist bounds the false-positive surface〕 · honest boundary: 「对 X 进行了 Y」 verb-frame reordering needs object relocation — mechanical rewrite would mint ungrammatical sentences, left to the agent layer) | Stable | v5.38 |
 | **Bureaucratese lexicon expansion** (vocabulary +8 admin-style words 〔贯彻落实/提高站位/压实责任/落到实处 etc〕 · guillemet citation guard 〔贯彻落实《意见》 class exempted — allow_after direction fixed in practice〕 · goldset deliberate-change flow first run 〔field-named red before change → --update → diff review〕 — first case of in-house-benchmark-driven development) | Stable | v5.39 |
+| **Batch pipeline single-page digest** (pipeline --batch --html 〔per-file before/after score, integrity verdict, length delta with FAIL/error rows highlighted — complements the CSV; pipeline side catches up with detect〕) | Stable | v5.40 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

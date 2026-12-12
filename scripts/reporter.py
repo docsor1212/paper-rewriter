@@ -448,6 +448,23 @@ def build_review_md(text, scan_result, verify_result=None, source=""):
     return "\n".join(lines)
 
 
+def render_batch_summary(rows, root=""):
+    """pipeline --batch 单页汇总（v5.40.0）：逐文件 前后分/完整性/长度差 表格。"""
+    body = ("<div class='card'><h1>批量管线汇总</h1><p class='meta'>%s · %d 文件</p></div>"
+            % (esc(root), len(rows)))
+    trs = []
+    for r in rows:
+        fn, before, after, integrity, delta = (list(r) + ["—"] * 5)[:5]
+        bad = ("FAIL" in str(integrity)) or str(integrity).startswith("错误")
+        trs.append("<tr%s><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            " class='bad'" if bad else "", esc(str(fn)), esc(str(before)),
+            esc(str(after)), esc(str(integrity)), esc(str(delta))))
+    body += ("<div class='card'><table><tr><th>文件</th><th>前分</th><th>后分</th>"
+             "<th>完整性</th><th>长度差</th></tr>%s</table>"
+             "<p class='meta'>FAIL/错误行红色高亮——先修再交付；深度信息见汇总 CSV。</p></div>" % "".join(trs))
+    return _page("批量管线汇总", body) + _FOOT.format(ts=_now())
+
+
 def render_dashboard(ro, rn, vr, prof, st_issues, t_issues, led, meta="", sentences=None):
     """v5.0.0 旗舰：投稿自查包 2.0 单页交互体检报告。
 

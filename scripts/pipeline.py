@@ -264,7 +264,14 @@ def main():
             print("[批量修订记录] %d 个文件 → %s（transform 同款口径）"
                   % (n_t, args.track), file=sys.stderr)
         if getattr(args, "html", None):
-            print("[提示] pipeline --batch 暂不生成 --html（可用 detect --batch --html）", file=sys.stderr)
+            import reporter as _rep
+            try:
+                with open(args.html, "w", encoding="utf-8") as hf:
+                    hf.write(_rep.render_batch_summary(rows_out, root=args.batch))
+                print("批量汇总 HTML 已写入 %s" % args.html, file=sys.stderr)
+            except OSError as e:
+                print("错误: 无法写入 %s（%s）" % (args.html, e), file=sys.stderr)
+                sys.exit(2)
         if getattr(args, "bundle", None):
             print("[提示] pipeline --batch 暂不生成 --bundle（可对关键单稿用 --bundle）", file=sys.stderr)
         if getattr(args, "check_stats", False):
