@@ -290,8 +290,10 @@ def main():
         cdir = bundled if os.path.isdir(bundled) else os.path.join(ROOT, "tests")
     if coverage:
         import glob as _g
-        if pos:
-            cdir = pos[0]
+        _csv_vals = {argv[i + 1] for i, x in enumerate(argv) if x == "--csv-out" and i + 1 < len(argv)}
+        _pos_real = [x for x in pos if x not in _csv_vals]
+        if _pos_real:
+            cdir = _pos_real[0]
         _files = sorted(x for x in _g.glob(os.path.join(cdir, "*.txt")))
         if not _files:
             print("错误: 目录无 .txt（%s）" % cdir, file=sys.stderr)
@@ -319,6 +321,11 @@ def main():
                 _total_zh += 1
         _unhit_zh = [w for w in _zh_ws if w not in _hit_zh]
         _unhit_en = [w for w in _en_ws if w.lower() not in {x.lower() for x in _hit_en}]
+        _csv_out = None
+        if "--csv-out" in argv:
+            _i = argv.index("--csv-out")
+            if _i + 1 < len(argv):
+                _csv_out = argv[_i + 1]
         rep = {"coverage": True,
                "corpus_dir": os.path.relpath(cdir, ROOT),
                "zh_total": len(_zh_ws), "zh_hit": len(_hit_zh),
@@ -334,6 +341,14 @@ def main():
             print("  未命中样例 ZH: %s" % "、".join(rep["unhit_zh"][:8]))
             print("  未命中样例 EN: %s" % ", ".join(rep["unhit_en"][:8]))
             print("  口径：覆盖统计是词表资产盘点（哪些词在本语料无样本），非检测力声明。")
+        if _csv_out:
+            import csv as _csvc
+            with open(_csv_out, "w", encoding="utf-8-sig", newline="") as cf:
+                _cw = _csvc.writer(cf)
+                _cw.writerow(["lang", "total", "hit", "unhit_sample"])
+                _cw.writerow(["zh", rep["zh_total"], rep["zh_hit"], " ".join(rep["unhit_zh"][:6])])
+                _cw.writerow(["en", rep["en_total"], rep["en_hit"], " ".join(rep["unhit_en"][:6])])
+            print("覆盖统计 CSV 已写入 %s" % _csv_out, file=sys.stderr)
         sys.exit(0)
     if sweep:
         try:

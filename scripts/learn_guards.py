@@ -137,6 +137,8 @@ def main():
                                         "diff A.json B.json——输出新增/删除/变更三段")
     p_diff.add_argument("a", help="基线词表 JSON")
     p_diff.add_argument("b", help="对比词表 JSON")
+    p_diff.add_argument("--summary", action="store_true",
+                        help="单行速览（v5.43.0）：A→B +新增/-删除/~变更 计数（管线/CI 快消费）")
     p_diff.add_argument("--json", action="store_true", dest="as_json",
                         help="机器可读（added/removed/changed 三结构）")
 
@@ -187,6 +189,14 @@ def main():
             if chg:
                 changed[key] = [{"key": k, "a": ia[k], "b": ib[k]} for k in chg]
         n_change = sum(len(v) for v in (added, removed, changed))
+        if getattr(args, "summary", False):
+            n_add = sum(len(x) for x in added.values())
+            n_rem = sum(len(x) for x in removed.values())
+            n_chg = sum(len(x) for x in changed.values())
+            print("DIFF %s→%s: +%d/-%d/~%d（共 %d 处差异）"
+                  % (os.path.basename(args.a), os.path.basename(args.b),
+                     n_add, n_rem, n_chg, n_change))
+            return
         if args.as_json:
             print(json.dumps({"diff": n_change, "added": added,
                               "removed": removed, "changed": changed},

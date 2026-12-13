@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **词表资产三期**（patterns _meta 加 updated_at 代际时间戳·learn_guards diff --summary〔单行速览：+新增/-删除/~变更 计数〕·calibrate --coverage --csv-out〔覆盖统计 CSV 导出〕·customization 词表演进四步工作流文档） | 稳定 | v5.43 |
 | **迭代工作流四件**（transform --track --csv〔修订汇总 CSV：逐操作处数+删除句数〕·pipeline --batch --summary-json〔批量机器可读单输出：batch 数组+n——单稿互斥解除，batch 独立生效〕·detect --batch --html 排序〔残留置顶+分数降序+错误置底〕·errors 互斥矩阵补全） | 稳定 | v5.42 |
 | **报告纵深三件**（verify --md〔守卫判定 markdown 报告——与 --html 同数据源，粘贴审稿回复用〕·check_stats --batch --html〔跨文件聚合单页：逐文件表+硬冲突/时点候选段〕·detect --section --html〔章节专项单页报告〕·faq/INDEX 路由补全） | 稳定 | v5.41 |
 | **批量管线单页汇总**（pipeline --batch --html〔逐文件 前后分/完整性/长度差 表格，FAIL/错误行高亮——与汇总 CSV 互补；pipeline 侧补齐 detect 同款〕） | 稳定 | v5.40 |
@@ -136,6 +137,7 @@
 | **Batch pipeline single-page digest** (pipeline --batch --html 〔per-file before/after score, integrity verdict, length delta with FAIL/error rows highlighted — complements the CSV; pipeline side catches up with detect〕) | Stable | v5.40 |
 | **Reporting depth trio** (verify --md 〔markdown verdict report, same data source as --html — paste into revision letters〕 · check_stats --batch --html 〔cross-file aggregate page: per-file table + hard/candidate cross sections〕 · detect --section --html 〔per-section HTML report〕 · faq/INDEX routing completion) | Stable | v5.41 |
 | **Iteration workflow quartet** (transform --track --csv 〔revision digest CSV: per-op counts + removed sentences〕 · pipeline --batch --summary-json 〔machine-readable batch output; single-doc mutex lifted, independent in batch〕 · detect --batch --html ordering 〔residue top + score desc + errors bottom〕 · errors mutex matrix completion) | Stable | v5.42 |
+| **Lexicon assets phase 3** (patterns _meta gains updated_at · learn_guards diff --summary 〔one-line digest: +added/-removed/~changed〕 · calibrate --coverage --csv-out 〔coverage stats CSV export〕 · customization four-step lexicon-evolution workflow doc) | Stable | v5.43 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
