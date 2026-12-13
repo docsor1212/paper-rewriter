@@ -88,7 +88,7 @@ def test_wiring():
     zh = open(os.path.join(ROOT, "SKILL_ZH.md"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
     check("w.ZH批量行", "改动统计 --stat/--csv" in zh)
-    check("w.EN批量行", "change stats --stat / --csv" in en)
+    check("w.EN批量行（v5.39 缩写形态）", "stats --stat/--csv" in en)
     ex = open(os.path.join(ROOT, "references/examples.md"), encoding="utf-8").read()
     check("w.examples26行", "validate 豁免.txt --allow-list" in ex and "check_stats.py --batch 章节目录 --csv" in ex)
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
@@ -96,7 +96,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.27.0", hxt_core.__version__ == "5.41.0", hxt_core.__version__)
+    check("ver.5.27.0", hxt_core.__version__ == "5.42.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

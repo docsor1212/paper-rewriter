@@ -246,7 +246,8 @@ def main():
     _g_common.add_argument("--in-place", action="store_true",
                     help="配合 --batch：原地覆盖原文件（不生成 _clean 副本，先备份 .bak）")
     _g_adv.add_argument("--csv", metavar="文件",
-                    help="批量汇总 CSV（v5.19.0）配 --batch；或 --stat --csv 文件 导出改动统计 CSV（v5.27.0）")
+                    help="批量汇总 CSV（v5.19.0）配 --batch；--stat --csv 导出改动统计 CSV（v5.27.0）；"
+                         "--track --csv 导出修订汇总 CSV（v5.42.0）")
     ap.add_argument("--version", action="version", version="%(prog)s " + hxt_core.__version__)
     args = ap.parse_args()
 
@@ -394,10 +395,21 @@ def main():
                 f.write(md + "\n")
             with open(base + ".json", "w", encoding="utf-8") as f:
                 json.dump(jobj, f, ensure_ascii=False, indent=2)
+            if getattr(args, "csv", None):
+                import csv as _csvt
+                with open(args.csv, "w", encoding="utf-8-sig", newline="") as cf:
+                    _cw = _csvt.writer(cf)
+                    _cw.writerow(["op", "count"])
+                    for _k, _v in sorted(applied.items(), key=lambda kv: -kv[1]):
+                        _cw.writerow([_k, _v])
+                    _cw.writerow(["removed_sentences", len(removed)])
+                print("修订汇总 CSV 已写入 %s" % args.csv, file=sys.stderr)
         except OSError as e:
             print("错误: 无法写入修订记录（%s）" % e, file=sys.stderr)
             sys.exit(2)
         print("修订记录已写入 %s.md / %s.json" % (base, base), file=sys.stderr)
+        if getattr(args, "stat", False) or True:
+            pass  # --track --csv 由下方 csv 参数联动（v5.42）
 
     if getattr(args, "stat", False):
         ro = hxt_core.scan(text, lang=None if args.lang == "auto" else args.lang)

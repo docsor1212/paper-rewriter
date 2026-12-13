@@ -296,11 +296,15 @@ def main():
                   "批量「改哪里」场景；审稿报告请对重点单稿单跑）", file=sys.stderr)
         if args.html:
             import reporter
+            _sorted_rows = sorted(rows_out, key=lambda r0: (
+                0 if isinstance(r0[1], int) and r0[3] else 1,      # 残留最前
+                -(r0[1] if isinstance(r0[1], int) and r0[1] >= 0 else -1),  # 分数降序
+                2 if not (isinstance(r0[1], int) and r0[1] >= 0) else 0))    # 错误置底
             trs = "".join("<tr><td>%s</td><td>%s</td></tr>" % (
                 reporter.esc(f),
                 ("%d [%s]%s" % (s, reporter.esc(l), " ⚠残留" if c else "")) if s >= 0
                 else "<span class='bad'>%s</span>" % reporter.esc(l))
-                for f, s, l, c, g in rows_out)
+                for f, s, l, c, g in _sorted_rows)
             # v4.8.0 统计卡：档位分布/critical/降级数一眼可读（stability 处方：
             # 降级注记不再只藏在 stderr）
             ok_rows = [r0 for r0 in rows_out if isinstance(r0[1], int) and r0[1] >= 0]
@@ -311,7 +315,7 @@ def main():
             stats_html = (
                 "<div class='card'><h2>统计</h2><p>"
                 "扫描 %d · ≥中 %d · ≥高 %d · ⚠残留 %d · 失败/降级 %d"
-                "</p><p class='meta'>≥中 文件见工作单（--suggestions）；本表按分数降序无排序，"
+                "</p><p class='meta'>≥中 文件见工作单（--suggestions）；本表按分数降序+残留置顶排序（v5.42），"
                 "文件名序即扫描序</p></div>" % (len(ok_rows), n_mid, n_high, n_crit, n_err))
             body = ("<div class='card'><h1>批量扫描汇总</h1><p class='meta'>%d 个文件 · %s · "
                     "%s 模式</p></div>" % (len(rows_out), reporter.esc(root),

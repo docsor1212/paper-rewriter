@@ -284,8 +284,15 @@ def main():
             print("[提示] --deep 在 --batch 下暂不生效（逐文件请单跑 pipeline --deep）", file=sys.stderr)
         if getattr(args, "handoff", None):
             print("[提示] pipeline --batch 暂不生成 --handoff（可对重点单稿单跑）", file=sys.stderr)
-        if getattr(args, "summary", False):
-            # v5.19.0 批量一行速览：逐文件 SUMMARY 行（agent/CI 快消费）
+        if getattr(args, "summary_json", False):
+            # v5.42.0 批量机器可读形态（--summary-json 与 --summary 单稿互斥，batch 下独立生效）
+            import json as _sj
+            print(_sj.dumps({"batch": [{"file": r[0], "before": r[1], "after": r[2],
+                                         "integrity": r[3], "len_delta": r[4]}
+                                        for r in rows_out],
+                             "n": len(rows_out)}, ensure_ascii=False))
+        elif getattr(args, "summary", False):
+            # v5.19.0 批量一行速览
             for row in rows_out:
                 print("SUMMARY | %s | score %s→%s | guard %s | delta %s"
                       % (row[0], row[1], row[2].split("[")[0], row[3], row[4]))
