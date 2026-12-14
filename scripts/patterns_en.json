@@ -5,7 +5,7 @@
   "notes": "词表命中仅代表统计倾向；term_guards 保护正当学术用法。weight=每个命中的分值。",
   "lib_version": "5.32.0",
   "counts": {
-   "vocabulary": 98,
+   "vocabulary": 101,
    "term_guards": 12,
    "auto_fixes": 35,
    "aggressive_fixes": 4,
@@ -699,6 +699,24 @@
    "alt": "many / 数量写实",
    "weight": 1.0,
    "fam": "inflation"
+  },
+  {
+   "w": "delve into",
+   "alt": "examine",
+   "weight": 1.0,
+   "fam": "ai_phrase"
+  },
+  {
+   "w": "testament to",
+   "alt": "evidence of",
+   "weight": 1.0,
+   "fam": "ai_phrase"
+  },
+  {
+   "w": "unlock the full potential",
+   "alt": "make full use of",
+   "weight": 1.0,
+   "fam": "ai_phrase"
   }
  ],
  "term_guards": [
@@ -1235,6 +1253,10 @@
   "artifact": {
    "label": "残留指纹族",
    "rationale": "模型输出特有的引用残渣/免责声明/知识截止声明，无正当用途，命中即硬信号"
+  },
+  "ai_phrase": {
+   "label": "AI 短语族",
+   "rationale": "delve into/tapestry/testament to 类短语在自然学术写作中频率极低，在模型生成英文中显著聚集（公开语料共识与本项目统计一致）"
   }
  }
 }

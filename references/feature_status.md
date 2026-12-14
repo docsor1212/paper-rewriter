@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **覆盖扩容与演示语料**（EN AI 腔词族 +3〔delve into/tapestry/testament to——coverage 盘点缺口〕·校准演示语料 +2 篇〔行政文风/EN AI——校准面同步扩容〕·goldset 快照按故意变更流程重登记） | 稳定 | v5.45 |
 | **声音与基准纵深**（voice 三指标进 bundle 08 dashboard 与 compare --html〔三处报告同源〕·goldset --json 机器可读对账·goldset 语料扩至 8 篇〔公文腔重/EN 学术 heavy〕） | 稳定 | v5.44 |
 | **词表资产三期**（patterns _meta 加 updated_at 代际时间戳·learn_guards diff --summary〔单行速览：+新增/-删除/~变更 计数〕·calibrate --coverage --csv-out〔覆盖统计 CSV 导出〕·customization 词表演进四步工作流文档） | 稳定 | v5.43 |
 | **迭代工作流四件**（transform --track --csv〔修订汇总 CSV：逐操作处数+删除句数〕·pipeline --batch --summary-json〔批量机器可读单输出：batch 数组+n——单稿互斥解除，batch 独立生效〕·detect --batch --html 排序〔残留置顶+分数降序+错误置底〕·errors 互斥矩阵补全） | 稳定 | v5.42 |
@@ -140,6 +141,7 @@
 | **Iteration workflow quartet** (transform --track --csv 〔revision digest CSV: per-op counts + removed sentences〕 · pipeline --batch --summary-json 〔machine-readable batch output; single-doc mutex lifted, independent in batch〕 · detect --batch --html ordering 〔residue top + score desc + errors bottom〕 · errors mutex matrix completion) | Stable | v5.42 |
 | **Lexicon assets phase 3** (patterns _meta gains updated_at · learn_guards diff --summary 〔one-line digest: +added/-removed/~changed〕 · calibrate --coverage --csv-out 〔coverage stats CSV export〕 · customization four-step lexicon-evolution workflow doc) | Stable | v5.43 |
 | **Voice & goldset depth** (voice three indicators into bundle 08 dashboard and compare --html 〔one source, three reports〕 · goldset --json machine-readable reconciliation · goldset corpus to 8 〔heavy bureaucratese / EN academic heavy〕) | Stable | v5.44 |
+| **Coverage expansion & demo corpus** (EN AI-flavor lexicon +3 〔delve into/tapestry/testament to — coverage-inventory gaps〕 · calibration demo corpus +2 〔admin-style/EN AI〕 · goldset snapshots re-registered via the deliberate-change flow) | Stable | v5.45 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
