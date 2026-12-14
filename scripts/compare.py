@@ -101,12 +101,14 @@ def main():
     _deg_n = rn.get("degraded_chunks") or []
     vr = vf.verify(orig, new,
                    vf.load_terms(args.terms) if args.terms else None)
+    import voice as _voice
+    _vr = _voice.voice_retention(orig, new)
 
     if args.html:
         import reporter
         try:
             with open(args.html, "w", encoding="utf-8") as hf:
-                hf.write(reporter.render_compare(orig, new, ro, rn, vr))
+                hf.write(reporter.render_compare(orig, new, ro, rn, vr, voice=_vr))
         except OSError as e:
             print("错误: 无法写入 %s（%s）" % (args.html, e), file=sys.stderr)
             sys.exit(2)
@@ -127,9 +129,6 @@ def main():
         except OSError as e:
             print("错误: 无法写入 %s（%s）" % (args.csv, e), file=sys.stderr)
             sys.exit(2)
-
-    import voice as _voice
-    _vr = _voice.voice_retention(orig, new)
 
     if getattr(args, "stat", False):
         # 干净差集（_delta 是双向混算历史形态——正差负差同列，不适合正负分列展示）

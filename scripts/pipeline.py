@@ -647,10 +647,12 @@ def main():
                             _x["i"] = _k
                     except Exception:
                         _sent_top = []
+                    import voice as _voice_mod
+                    _vr_bundle = _voice_mod.voice_retention(orig, new)
                     f.write(_rep.render_dashboard(
                         ro, rn, vr, prof, st_issues, t_issues, led,
                         meta=os.path.basename(str(args.file or "stdin")),
-                        sentences=_sent_top))
+                        sentences=_sent_top, voice=_vr_bundle))
                 print("[体检报告] 08_体检报告.html 已并入自查包", file=sys.stderr)
             except Exception as e:
                 print("[提示] 体检报告写盘失败（不影响其余件）：%s" % str(e)[:80], file=sys.stderr)

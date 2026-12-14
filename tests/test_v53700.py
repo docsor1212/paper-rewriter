@@ -20,7 +20,7 @@ def test_goldset():
     check("g.rc0", r.returncode == 0 and "GOLDSET_OK" in r.stdout, r.stdout[-120:])
     man = json.load(open(os.path.join(ROOT, "references/goldset/manifest.json"), encoding="utf-8"))
     n_cases = len([k for k in man if k != "_meta"])
-    check("g.六篇", n_cases == 6, str(n_cases))
+    check("g.六篇（v5.44 代际放宽：扩至 8 篇）", n_cases >= 6, str(n_cases))
     check("g.meta诚实", "非检测力" in man["_meta"]["note"])
     # 漂移实测（副本树上删词→红）
     shutil.copytree(ROOT, os.path.join(td := tempfile.mkdtemp(), "tree"),
@@ -43,7 +43,7 @@ def test_wiring():
     check("w.fs双语", fs.count("| v5.37 |") >= 1 and fs.count("| Stable | v5.37 |") >= 1)
 
 def test_version():
-    check("ver.5.37.0", hxt_core.__version__ == "5.43.0", hxt_core.__version__)
+    check("ver.5.37.0", hxt_core.__version__ == "5.44.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

@@ -84,6 +84,11 @@ def main():
             json.dump(out, f, ensure_ascii=False, indent=1)
         print("GOLDSET_UPDATED（%d 篇快照已写——请 git diff 审阅后提交）" % len(cases))
         return
+    if "--json" in sys.argv[1:]:
+        print(json.dumps({"ok": not fails, "n_cases": len(cases),
+                          "violations": fails, "snapshots": now},
+                         ensure_ascii=False, indent=1))
+        sys.exit(1 if fails else 0)
     if fails:
         print("GOLDSET_FAIL（%d 项行为漂移）:" % len(fails))
         for x in fails:

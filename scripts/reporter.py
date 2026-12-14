@@ -315,7 +315,7 @@ def sentence_diff(orig, new):
     return rows
 
 
-def render_compare(orig, new, ro, rn, verify_result):
+def render_compare(orig, new, ro, rn, verify_result, voice=None):
     """compare 报告：逐句 diff 对照（删红增绿）+ 双评分卡 + 完整性。"""
     body = "<div class='card'><h1>改写前后对照</h1></div>"
     body += ("<div style='display:flex;gap:16px'>"
@@ -352,6 +352,12 @@ def render_compare(orig, new, ro, rn, verify_result):
              "<tr><th>操作</th><th>内容（<span class='del'>删除</span>/<span class='ins'>新增</span>）</th></tr>%s"
              "</table></div>" % (len(rows), sum(1 for r in rows if r[0] != "equal"), "".join(trs)))
     body += _FOOT.format(ts=_now())
+    if voice:
+        body += ("<div class='card'><h2>作者声音保持度</h2><p>%s（句长漂移 %.2f | 多样性比 %.2f | "
+                 "句首相似 %.2f）</p><p class='meta'>%s</p></div>"
+                 % (esc(voice.get("grade", "")), voice.get("drift_len", 0),
+                    voice.get("ttr_ratio", 0), voice.get("opener_sim", 0),
+                    esc(voice.get("note", ""))))
     return _page("改写前后对照", body)
 
 
@@ -465,7 +471,7 @@ def render_batch_summary(rows, root=""):
     return _page("批量管线汇总", body) + _FOOT.format(ts=_now())
 
 
-def render_dashboard(ro, rn, vr, prof, st_issues, t_issues, led, meta="", sentences=None):
+def render_dashboard(ro, rn, vr, prof, st_issues, t_issues, led, meta="", sentences=None, voice=None):
     """v5.0.0 旗舰：投稿自查包 2.0 单页交互体检报告。
 
     聚合各件数据：分数卡（前→后）/完整性判定/命中行号定位表（含依据折叠，
@@ -547,4 +553,10 @@ def render_dashboard(ro, rn, vr, prof, st_issues, t_issues, led, meta="", senten
                  "<table><tr><th>#</th><th>分数</th><th>档</th><th>主导类别</th><th>句摘</th></tr>%s</table>"
                  "<p class='meta'>句级分数=单句特征命中（密度类信号按句不触发）——深改优先级参考，"
                  "对外表述引用全文分。</p></div>" % (len(sentences), rows))
+    if voice:
+        body += ("<div class='card'><h2>作者声音保持度</h2><p>%s（句长漂移 %.2f | 多样性比 %.2f | "
+                 "句首相似 %.2f）</p><p class='meta'>%s</p></div>"
+                 % (esc(voice.get("grade", "")), voice.get("drift_len", 0),
+                    voice.get("ttr_ratio", 0), voice.get("opener_sim", 0),
+                    esc(voice.get("note", ""))))
     return _page("稿件体检报告", body) + _FOOT.format(ts=now)
