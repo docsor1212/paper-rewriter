@@ -210,6 +210,19 @@ _FW_ALNUM_MAP = str.maketrans(
     "0123456789")
 
 
+_SEG_START_RX = re.compile(r"(^|\n)([ \t]*)([a-z])")
+
+
+def normalize_sentence_case(text):
+    """段首英文小写 → 大写（v5.47.0，马拉松 r2_h8a 修复）。
+
+    保守口径：只处理段首（行首，含文档开头）——句中「. 」后的句首不处理
+    （e.g./i.e. 等缩写后接小写是正当用法，句中判定有缩写歧义）。
+    返回 (text, 改写数)。"""
+    out, n = _SEG_START_RX.subn(lambda m: m.group(1) + m.group(2) + m.group(3).upper(), text)
+    return out, n
+
+
 def normalize_fullwidth_alnum(text):
     """全角字母/数字归一为半角（v2.9.0），返回 (text, 改写数)。"""
     out = text.translate(_FW_ALNUM_MAP)
@@ -348,6 +361,11 @@ def main():
     out, applied = apply_auto_fixes(text, fixes)
     out, removed = drop_flagged_sentences(out)
     out, n_quotes = normalize_quotes(out)
+    out, n_sentcase = normalize_sentence_case(out)
+    if n_sentcase:
+        applied["段首小写归一"] = n_sentcase
+        if not args.quiet:
+            print("段首英文小写→大写: %d 处" % n_sentcase, file=sys.stderr)
     out, n_fw = normalize_fullwidth_alnum(out)
     if n_fw:
         applied["全角字母数字归一"] = n_fw
