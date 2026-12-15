@@ -3,15 +3,15 @@
   "name": "patterns_en",
   "source": "Wikipedia:Signs of AI writing (2026-08 版) + 2026 公开写作研究",
   "notes": "词表命中仅代表统计倾向；term_guards 保护正当学术用法。weight=每个命中的分值。",
-  "lib_version": "5.32.0",
+  "lib_version": "5.48.0",
   "counts": {
-   "vocabulary": 101,
+   "vocabulary": 111,
    "term_guards": 12,
    "auto_fixes": 35,
    "aggressive_fixes": 4,
    "regex_signals": 14
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-16"
  },
  "model_artifacts": [
   {
@@ -717,6 +717,66 @@
    "alt": "make full use of",
    "weight": 1.0,
    "fam": "ai_phrase"
+  },
+  {
+   "w": "resonate",
+   "alt": "strike a chord with",
+   "weight": 1.0,
+   "fam": "showcase"
+  },
+  {
+   "w": "resonates",
+   "alt": "strikes a chord with",
+   "weight": 1.0,
+   "fam": "showcase"
+  },
+  {
+   "w": "resonating",
+   "alt": "striking a chord with",
+   "weight": 1.0,
+   "fam": "showcase"
+  },
+  {
+   "w": "captivating",
+   "alt": "engaging",
+   "weight": 1.2,
+   "fam": "showcase"
+  },
+  {
+   "w": "mesmerizing",
+   "alt": "fascinating",
+   "weight": 1.2,
+   "fam": "showcase"
+  },
+  {
+   "w": "awe-inspiring",
+   "alt": "impressive",
+   "weight": 1.2,
+   "fam": "showcase"
+  },
+  {
+   "w": "cutting-edge",
+   "alt": "recent / advanced",
+   "weight": 0.9,
+   "fam": "showcase"
+  },
+  {
+   "w": "game-changing",
+   "alt": "significant",
+   "weight": 1.0,
+   "fam": "showcase"
+  },
+  {
+   "w": "steeped in",
+   "alt": "rich in",
+   "weight": 1.2,
+   "fam": "showcase"
+  },
+  {
+   "w": "rapidly evolving",
+   "alt": "changing quickly",
+   "weight": 0.8,
+   "fam": "showcase"
   }
  ],
  "term_guards": [

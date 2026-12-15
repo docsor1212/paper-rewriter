@@ -14,7 +14,9 @@ def check(name, cond, detail=""):
 
 def test_single_source():
     check("s.同一对象", hxt_core.DENSITY_THRESHOLDS is density.DENSITY_THRESHOLDS)
-    check("s.五信号", len(density.DENSITY_THRESHOLDS) == 5)
+    check("s.六信号", len(density.DENSITY_THRESHOLDS) == 6)  # v5.48 起 +uniformity
+    check("s.原五信号在位", all(k in density.DENSITY_THRESHOLDS for k in
+          ("en_dash", "en_paraopen", "zh_dash", "zh_paraopen", "zh_aifreq")))
     check("s.表结构", all(len(v) == 7 for v in density.DENSITY_THRESHOLDS.values()))
     r = hxt_core.scan("众所周知——该方法具有重要意义——本研究分析 120 例患者——结论如下。" * 40)
     check("s.scan判定走表", "zh_dash" in r.get("categories") or r["score"] >= 0)
@@ -28,7 +30,7 @@ def test_wiring():
     check("w.api注", "density.py" in api)
 
 def test_version():
-    check("ver.5.31.0", hxt_core.__version__ == "5.47.0", hxt_core.__version__)
+    check("ver.5.31.0", hxt_core.__version__ == "5.48.0", hxt_core.__version__)
 
 def main():
     for fn in (test_single_source, test_wiring, test_version):

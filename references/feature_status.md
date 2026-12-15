@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **多样性特征版**（structural_uniformity 节奏均一计分信号〔burstiness_cv≤0.30 或中位带集中度≥0.65 才触发；≥8 句计算+zh≥400 字/en≥300 词规模门槛——2026 检测研究多样性方向的本地接入；密度表 uniformity 行，校准语料人稿零触发〕·TTR 段间波动信息层〔ttr_range/ttr_paras/ttr_uniform_flag——只进 stats/notes 不改评分〕·词族 2026 扩容〔zh 公文腔 +8：多措并举/提质增效/走深走实/见行见效/示范引领/协同发力/真抓实干/数智化；zh 高频软词 +2：综合来看/总体而言；en showcase +10：resonate 族/captivating/cutting-edge 等；排比补「从…到…，从…到…」式〕·goldset 快照按故意变更流程重登记） | 稳定 | v5.48 |
 | **马拉松修复包**（verify --strict 语义统一〔strict_fail 前置——标签随 rc 生成，summary/主报告/退出码三处一致——修复「提示按失败处理实际 rc=0」自相矛盾〕·transform 段首小写归一〔保守口径：仅段首，句中缩写后不处理〕·extract_terms 停用表扩容〔April/Were 等月名与常见词——真实英文文本噪声清零〕·verify --summary/主报告补 allow-list 豁免降级标记·faq Q19 路由文档〔两家族 AI 分口径差异〕） | 稳定 | v5.47 |
 | **互操作预备**（scripts/cli_manifest.json 机器可读 CLI 清单〔13 脚本职责/退出码契约/关键参数——agent 与 CI 消费单一入口〕·对账闸⑫〔清单脚本存在性+关键 flag 实存+版本随 roll_version 联动〕·README Recent highlights 刷新至 v5.45） | 稳定 | v5.46 |
 | **覆盖扩容与演示语料**（EN AI 腔词族 +3〔delve into/tapestry/testament to——coverage 盘点缺口〕·校准演示语料 +2 篇〔行政文风/EN AI——校准面同步扩容〕·goldset 快照按故意变更流程重登记） | 稳定 | v5.45 |
@@ -146,6 +147,7 @@
 | **Coverage expansion & demo corpus** (EN AI-flavor lexicon +3 〔delve into/tapestry/testament to — coverage-inventory gaps〕 · calibration demo corpus +2 〔admin-style/EN AI〕 · goldset snapshots re-registered via the deliberate-change flow) | Stable | v5.45 |
 | **Interop readiness** (scripts/cli_manifest.json machine-readable CLI inventory 〔13 scripts: role/exit-code contract/key flags — single entry for agents & CI〕 · reconciliation gate ⑫ 〔script existence + key-flag presence + version rolled with roll_version〕 · README Recent highlights refreshed to v5.45) | Stable | v5.46 |
 | **Marathon fix pack** (verify --strict semantics unified 〔strict_fail computed before all output branches — label follows rc; fixes the self-contradiction of the failure prompt printing while rc=0〕 · transform paragraph-initial lowercase normalization 〔conservative: line starts only, no mid-sentence abbreviation ambiguity〕 · extract_terms stoplist expansion 〔month names and common words — real-English noise cleared〕 · verify --summary/main report gains allow-list demotion marker · faq Q19 cross-family score semantics routing doc) | Stable | v5.47 |
+| **Diversity feature release** (structural_uniformity scored signal 〔triggers on burstiness_cv≤0.30 or median-band concentration≥0.65; ≥8 sentences + zh≥400 chars/en≥300 words scale gate — local adoption of the 2026 diversity-signal research direction; density-table `uniformity` row, zero triggers on bundled human calibration corpus〕 · TTR inter-paragraph range info layer 〔ttr_range/ttr_paras/ttr_uniform_flag — stats/notes only, never scoring〕 · 2026 vocabulary expansion 〔zh officialese +8; zh high-frequency soft words +2; en showcase +10 incl. resonate family/captivating/cutting-edge; parallel structure gains 从…到…，从…到… pattern〕 · goldset snapshots re-registered via the deliberate-change workflow) | Stable | v5.48 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

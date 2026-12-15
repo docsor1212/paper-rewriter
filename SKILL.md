@@ -1,6 +1,6 @@
 ---
 name: paper-rewriter
-version: 5.47.0
+version: 5.48.0
 description: >
   Academic writing style toolkit, bilingual CN/EN: paper rewriting with AI-flavor
   self-check and style naturalization (scan reports are detection only),
@@ -43,11 +43,11 @@ and natural register — with integrity guardrails on every step.
 > (paper-polisher-pro); de-templating, model-residue cleanup, AI-flavor style
 > self-check and rewriting → this tool. Need both? Polish first, then run this pipeline.
 
-## Feature status (v5.47.0)
+## Feature status (v5.48.0)
 
 ⚠️ rows = experimental (may reject valid files; review output). **The full per-generation capability list has moved to [references/feature_status.md](references/feature_status.md)**; per-item details live in references/errors.md and topic docs. Stable highlights (all stable), grouped:
 
-- **Diagnose**: style self-check + per-section focus + --top N trim · statistical consistency --html / --csv · term drift / unification sheet · calibration evidence --coverage/--sweep/--stats · EN signal library v3 · guard/lexicon validate · diff · allow-list precheck --allow-list
+- **Diagnose**: style self-check + per-section focus + --top N trim · statistical consistency --html / --csv · term drift / unification sheet · calibration evidence --coverage/--sweep/--stats · uniformity · EN signal library v3 · guard/lexicon validate · diff · allow-list precheck --allow-list
 - **Sentence attribution**: detect --sentences (per-sentence table; `--min-score N` filters it,
   `--csv` exports it) / pipeline --sentences-top (top-N in the deep-rewrite brief); `--sentences --html report.html` embeds the attribution table (dense sentences highlighted)
 - **Deep-rewrite**: sentence-level plan with line anchors · pipeline --handoff sheets · EN/CN signal libraries v3 + density mirrors

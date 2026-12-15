@@ -9,7 +9,7 @@
   沉淀反应）不误报。朴素词表会把它们当机器腔特征，这是本引擎的核心差异化。
 """
 
-__version__ = "5.47.0"
+__version__ = "5.48.0"
 
 import json
 import os
@@ -1394,6 +1394,19 @@ def scan(text, lang=None, profile="academic", source_ext="",
                                                         _dt_zh_af[1], _dt_zh_af[2])])
             _tick("密度信号")
 
+    # v5.48.0 节奏均一信号（密度表 uniformity；2026 检测研究多样性方向接入计分）：
+    # 人写句长自然参差（373 文件统计通道+随包校准语料实测：人稿 cv≥0.36、
+    # 中位带集中度≤0.611），AI 稿节奏均一（cv≤0.36、带≥0.733）。规模门槛防
+    # 短文误报：zh≥400 字 / en≥300 词（mix 任一达标即可）；≥8 句在统计层保证。
+    _dt_uni = DENSITY_THRESHOLDS["uniformity"]
+    if stats.get("uniform_signal") and (
+            stats.get("zh_chars", 0) >= 400 or stats.get("words_en", 0) >= 300):
+        add_cat("structural_uniformity", "句长节奏均一", round(0.5 * _gw, 4), 1,
+                ["burstiness_cv=%s、中位带集中度=%s（%d 句）——句长缺乏自然波动，"
+                 "部分长句拆分或相邻短句合并即可恢复自然节奏"
+                 % (stats.get("burstiness_cv"), stats.get("band_conc"), len(sentences))])
+        _tick("密度信号")
+
     pts = pts_acc[0]
 
     score, level, critical = _score(pts, stats, units, cats, lang)
@@ -1430,6 +1443,7 @@ def scan(text, lang=None, profile="academic", source_ext="",
         "en_paraopen": "框架化副词开头的段落占比过高反映段落组织的模板化",
         "zh_dash": "中文破折号正常用法为解释性插入（<1/千字），句间高密度连用是模型生成中文的典型形态特征",
         "zh_paraopen": "「随着…/为了…/针对…」类公式开场段落占比过高反映段落组织的模板化",
+        "structural_uniformity": "人写句长自然参差，节奏高度均一是模型生成文本的典型统计形态（阈值证据见 calibration.md；规整文体如文献摘要可能触发，属倾向信号）",
         # 残留三类（硬信号）：模型输出特有、无正当学术用途——命中即自明级依据
         "model_artifact_zh": "模型输出特有的引用残渣/标记（无正当用途），命中即硬信号",
         "model_artifact_en": "Model-output citation residue with no legitimate use — hard signal on hit",
@@ -1486,6 +1500,8 @@ def _structural_stats(text, sentences, lang):
         med = sorted(lens)[len(lens) // 2]
         band = (sum(1 for x in lens if abs(x - med) <= 0.3 * med) / len(lens)) if med else 0
         stats["band_conc"] = round(band, 3)
+        # v5.48.0 计分层消费键（密度表 uniformity）：0/1 型旗值，阈值语义=「旗已立」
+        stats["uniform_signal"] = 1.0 if (band >= 0.65 or cv <= 0.30) else 0.0
         if band >= 0.65 or cv <= 0.30:
             stats["uniform_flag"] = True
             stats["notes"].append(
@@ -1496,6 +1512,29 @@ def _structural_stats(text, sentences, lang):
     if len(plens) >= 4:
         mean = sum(plens) / len(plens)
         stats["para_variance"] = round(sum((x - mean) ** 2 for x in plens) / max(1, len(plens)), 1)
+    # v5.48.0 词汇丰富度跨段波动（信息层，不改评分）：段间 TTR 极差过小=用词
+    # 均匀倾向（2026 检测研究「多样性信号」方向的本地口径）；≥3 个 ≥20 词元
+    # 的段落才计算，规模不足时输出 None
+    if paras:
+        _ttrs = []
+        for _p in paras:
+            if lang == "zh":
+                _toks = re.findall(r"[\u4e00-\u9fff]", _p)
+            elif lang == "en":
+                _toks = [t.lower() for t in re.findall(r"[A-Za-z]+", _p)]
+            else:
+                _toks = re.findall(r"[\u4e00-\u9fff]|[A-Za-z]+", _p)
+            if len(_toks) >= 20:
+                _ttrs.append(len(set(_toks)) / len(_toks))
+        if len(_ttrs) >= 3:
+            _rng = max(_ttrs) - min(_ttrs)
+            stats["ttr_range"] = round(_rng, 3)
+            stats["ttr_paras"] = len(_ttrs)
+            if _rng <= 0.10:
+                stats["ttr_uniform_flag"] = True
+                stats["notes"].append(
+                    "词汇丰富度跨段波动极小（TTR 极差 %.2f，%d 段）——统计倾向信号，"
+                    "非检测结论" % (_rng, len(_ttrs)))
     n_conn = 0
     if lang in ("zh", "mix"):
         for w in _ZH_CONNECTORS:

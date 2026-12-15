@@ -3,16 +3,16 @@
   "name": "patterns_zh",
   "source": "2026 中文互联网 AI 写作特征 + 学术八股 + 翻译腔研究；词表带 alt=改写建议",
   "notes": "中文机器腔 = 黑话密度 + 八股结构 + 节奏均匀；学术八股人写论文也有，故权重偏低、看密度不看单点。",
-  "lib_version": "5.32.0",
+  "lib_version": "5.48.0",
   "counts": {
-   "vocabulary": 73,
-   "ai_freq_vocab": 8,
+   "vocabulary": 81,
+   "ai_freq_vocab": 10,
    "term_guards": 18,
    "auto_fixes": 12,
    "aggressive_fixes": 0,
    "regex_signals": 9
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-16"
  },
  "model_artifacts": [
   {
@@ -526,6 +526,54 @@
    "alt": "薄弱环节",
    "weight": 1.5,
    "fam": "officialese"
+  },
+  {
+   "w": "多措并举",
+   "alt": "通过多项措施 / 多方面同时推进",
+   "weight": 1.0,
+   "fam": "officialese"
+  },
+  {
+   "w": "提质增效",
+   "alt": "提升质量与效率",
+   "weight": 0.9,
+   "fam": "officialese"
+  },
+  {
+   "w": "走深走实",
+   "alt": "深入推进、落到实处",
+   "weight": 1.0,
+   "fam": "officialese"
+  },
+  {
+   "w": "见行见效",
+   "alt": "落实并取得成效",
+   "weight": 1.0,
+   "fam": "officialese"
+  },
+  {
+   "w": "示范引领",
+   "alt": "示范并带动",
+   "weight": 0.9,
+   "fam": "officialese"
+  },
+  {
+   "w": "协同发力",
+   "alt": "共同推进",
+   "weight": 0.9,
+   "fam": "officialese"
+  },
+  {
+   "w": "真抓实干",
+   "alt": "切实执行",
+   "weight": 0.9,
+   "fam": "officialese"
+  },
+  {
+   "w": "数智化",
+   "alt": "数字化与智能化结合",
+   "weight": 1.0,
+   "fam": "inflation"
   }
  ],
  "term_guards": [
@@ -867,9 +915,9 @@
   },
   {
    "cat": "zh_jargon_struct",
-   "label": "排比/对仗结构（不仅…而且 / 一方面…另一方面）",
+   "label": "排比/对仗结构（不仅…而且 / 一方面…另一方面 / 从…到…，从…到…）",
    "weight": 0.7,
-   "pattern": "一方面[，、].{4,90}另一方面|不仅.{2,40}(，而且|，更|，还)|首先.{4,80}其次.{4,80}(最后|再次|然后)",
+   "pattern": "一方面[，、].{4,90}另一方面|不仅.{2,40}(，而且|，更|，还)|首先.{4,80}其次.{4,80}(最后|再次|然后)|从[^。，；]{2,20}到[^。，；]{2,20}[，,]\\s*从[^。，；]{2,20}到",
    "show_hits": false,
    "rationale": "对仗排比（一方面…另一方面/不仅…而且）密度是模型行文组织特征"
   },
@@ -1035,6 +1083,16 @@
   {
    "w": "总的来说",
    "alt": "总体而言 / 综合以上结果",
+   "fam": "aifreq"
+  },
+  {
+   "w": "综合来看",
+   "alt": "综合以上分析",
+   "fam": "aifreq"
+  },
+  {
+   "w": "总体而言",
+   "alt": "总体来看",
    "fam": "aifreq"
   }
  ]

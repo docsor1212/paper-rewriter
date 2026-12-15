@@ -20,7 +20,11 @@ def test_meta():
     for lang in ("zh", "en"):
         d = json.load(open(os.path.join(SCRIPTS, "patterns_%s.json" % lang), encoding="utf-8"))
         meta = d.get("_meta") or {}
-        check("m.%s lib_version" % lang, meta.get("lib_version") == "5.32.0", str(meta.get("lib_version")))
+        # 词表代际戳（v5.32 立机制）：随词表变更滚动，只验 semver 形态不锚引擎版本
+        import re as _re
+        check("m.%s lib_version" % lang,
+              bool(_re.match(r"\d+\.\d+\.\d+$", str(meta.get("lib_version")))),
+              str(meta.get("lib_version")))
         counts = meta.get("counts") or {}
         drift = {k: (counts.get(k), len(d.get(k) or [])) for k in counts
                  if counts.get(k) != len(d.get(k) or [])}
@@ -62,7 +66,7 @@ def test_wiring():
     check("w.fs双语", fs.count("| v5.32 |") >= 1 and fs.count("| Stable | v5.32 |") >= 1)
 
 def test_version():
-    check("ver.5.32.0", hxt_core.__version__ == "5.47.0", hxt_core.__version__)
+    check("ver.5.32.0", hxt_core.__version__ == "5.48.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
