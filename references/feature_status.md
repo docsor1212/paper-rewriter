@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **互操作预备**（scripts/cli_manifest.json 机器可读 CLI 清单〔13 脚本职责/退出码契约/关键参数——agent 与 CI 消费单一入口〕·对账闸⑫〔清单脚本存在性+关键 flag 实存+版本随 roll_version 联动〕·README Recent highlights 刷新至 v5.45） | 稳定 | v5.46 |
 | **覆盖扩容与演示语料**（EN AI 腔词族 +3〔delve into/tapestry/testament to——coverage 盘点缺口〕·校准演示语料 +2 篇〔行政文风/EN AI——校准面同步扩容〕·goldset 快照按故意变更流程重登记） | 稳定 | v5.45 |
 | **声音与基准纵深**（voice 三指标进 bundle 08 dashboard 与 compare --html〔三处报告同源〕·goldset --json 机器可读对账·goldset 语料扩至 8 篇〔公文腔重/EN 学术 heavy〕） | 稳定 | v5.44 |
 | **词表资产三期**（patterns _meta 加 updated_at 代际时间戳·learn_guards diff --summary〔单行速览：+新增/-删除/~变更 计数〕·calibrate --coverage --csv-out〔覆盖统计 CSV 导出〕·customization 词表演进四步工作流文档） | 稳定 | v5.43 |
@@ -142,6 +143,7 @@
 | **Lexicon assets phase 3** (patterns _meta gains updated_at · learn_guards diff --summary 〔one-line digest: +added/-removed/~changed〕 · calibrate --coverage --csv-out 〔coverage stats CSV export〕 · customization four-step lexicon-evolution workflow doc) | Stable | v5.43 |
 | **Voice & goldset depth** (voice three indicators into bundle 08 dashboard and compare --html 〔one source, three reports〕 · goldset --json machine-readable reconciliation · goldset corpus to 8 〔heavy bureaucratese / EN academic heavy〕) | Stable | v5.44 |
 | **Coverage expansion & demo corpus** (EN AI-flavor lexicon +3 〔delve into/tapestry/testament to — coverage-inventory gaps〕 · calibration demo corpus +2 〔admin-style/EN AI〕 · goldset snapshots re-registered via the deliberate-change flow) | Stable | v5.45 |
+| **Interop readiness** (scripts/cli_manifest.json machine-readable CLI inventory 〔13 scripts: role/exit-code contract/key flags — single entry for agents & CI〕 · reconciliation gate ⑫ 〔script existence + key-flag presence + version rolled with roll_version〕 · README Recent highlights refreshed to v5.45) | Stable | v5.46 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

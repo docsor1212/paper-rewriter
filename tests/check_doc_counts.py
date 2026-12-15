@@ -100,6 +100,37 @@ if re.search(r"写 8 个文件", perm):
     fails.append("permissions.md 残留旧口径「写 8 个文件」")
 
 
+# ⑫ cli_manifest 互操作清单对账（v5.46）：脚本存在+关键 flag 实存+版本随 roll
+import json as _json
+_cm_path = os.path.join(ROOT, "scripts", "cli_manifest.json")
+_cm_ok = False
+try:
+    _cm = _json.load(open(_cm_path, encoding="utf-8"))
+    _cm_core = read("scripts/hxt_core.py")
+    import re as _re_cm
+    _mm = _re_cm.search(r'__version__ = "([\d.]+)"', _cm_core)
+    _cm_ver = _mm.group(1) if _mm else ""
+    if _cm.get("_meta", {}).get("version") != _cm_ver:
+        fails.append("cli_manifest version %s ≠ 引擎 %s" % (_cm.get("_meta", {}).get("version"), _cm_ver))
+    for _sn, _sd in _cm.get("scripts", {}).items():
+        _sp = os.path.join(ROOT, "scripts", _sn)
+        if not os.path.exists(_sp):
+            fails.append("cli_manifest 脚本不存在: %s" % _sn)
+            continue
+        _src = open(_sp, encoding="utf-8").read()
+        _subcmds = {"add", "from-text", "list", "validate", "diff", "export", "import", "remove", "test"}
+        for _fl in _sd.get("key_flags", [])[:4]:
+            if _fl in _subcmds:
+                continue
+            if _fl not in _src:
+                fails.append("cli_manifest %s 关键 flag %r 不在脚本实文" % (_sn, _fl))
+    _cm_ok = True
+except Exception as _ce:
+    fails.append("cli_manifest 对账异常: %s" % _ce)
+if _cm_ok and not fails:
+    print("cli_manifest 互操作清单对账 ✓")
+
+
 # ⑩ README 版本行 == 引擎版本（v5.12.0：版本信息不统一的机制收口）
 import re as _re
 try:
