@@ -31,7 +31,10 @@ BODY = "这是一段正常文本，用来撑体量。" * 60000  # 90 万字符 >
 
 def test_batch_degrade():
     # mock 引擎：某文件部分块不可恢复降级 → 行内标记+门禁 2
-    real_scan = hxt_core.scan
+    import scanner
+
+    real_scan = scanner.scan
+
     def make_flaky(degrade_after):
         state = {"n": 0}
         def flaky(segment, **kw):
@@ -52,7 +55,7 @@ def test_batch_degrade():
         # 门禁分支
         check("batchdegrade.门禁分支", "降级 fail-closed" in src and 'worst = max(worst, 2)' in src)
         # 引擎级等价：degrade=True 部分降级仍出结果（pipeline 消费同一引擎契约）
-        with mock.patch.object(hxt_core, "scan", make_flaky(2)):
+        with mock.patch.object(scanner, "scan", make_flaky(2)):  # v5.50 拆分后引擎在 scanner
             r = hxt_core.scan_chunked(BODY, time_budget=5, degrade=True)
         check("batchdegrade.引擎契约", len(r["degraded_chunks"]) == 1 and r["score"] >= 0)
 

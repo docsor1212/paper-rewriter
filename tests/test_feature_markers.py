@@ -27,7 +27,7 @@ MARKERS = [
     ("v5.9 阈值真源", "scripts/hxt_core.py", "DENSITY_THRESHOLDS"),
     ("v5.9 校准工具", "scripts/calibrate.py", "密度阈值校准证据工具"),
     ("v5.9 校准文档", "references/calibration.md", "calibration evidence"),
-    ("v5.10 阈值真源扩容", "scripts/hxt_core.py", '"zh_aifreq"'),
+    ("v5.10 阈值真源扩容", "scripts/scanner.py", '"zh_aifreq"'),  # v5.50 拆分迁移
     ("v5.10 词族", "scripts/patterns_zh.json", "ai_freq_vocab"),
     ("v5.10 strict", "scripts/verify.py", "--strict"),
     ("v5.11 外挂词表", "scripts/patterns_loader.py", "外挂词表不可读"),

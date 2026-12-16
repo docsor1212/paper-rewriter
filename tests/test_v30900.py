@@ -47,14 +47,15 @@ def test_engine_degrade():
         ok = "扫描超时" in str(e)
     check("engine.degrade=False 旧契约", ok)
     # 部分降级：首块（含重试）不可恢复 → 标记继续，出报告+覆盖率注记
-    real_scan = hxt_core.scan
+    import scanner
+    real_scan = scanner.scan
     calls = {"n": 0}
     def flaky(segment, **kw):
         calls["n"] += 1
         if calls["n"] <= 2:
             raise ValueError("扫描超时（模拟）")
         return real_scan(segment, **kw)
-    with mock.patch.object(hxt_core, "scan", flaky):
+    with mock.patch.object(scanner, "scan", flaky):  # v5.50 拆分后引擎在 scanner
         r = hxt_core.scan_chunked(BODY, time_budget=5, degrade=True)
     check("engine.部分降级标记", len(r["degraded_chunks"]) == 1
           and r["degraded_chunks"][0]["retried"] is True

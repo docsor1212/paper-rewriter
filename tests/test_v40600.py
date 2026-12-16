@@ -90,7 +90,10 @@ def test_compare_chunked():
           and "_deg_o = ro.get(\"degraded_chunks\")" in src)
     # 引擎级：degrade=True 部分降级出结果且带标记（compare 消费同一契约）
     from unittest import mock
-    real_scan = hxt_core.scan
+    import scanner
+
+    real_scan = scanner.scan
+
     state = {"n": 0}
     def flaky(segment, **kw):
         state["n"] += 1
@@ -98,7 +101,7 @@ def test_compare_chunked():
             raise ValueError("扫描超时（模拟）")
         return real_scan(segment, **kw)
     big = ("前后对照正文。" * 200000)  # >1M
-    with mock.patch.object(hxt_core, "scan", flaky):
+    with mock.patch.object(scanner, "scan", flaky):  # v5.50 拆分后引擎在 scanner
         r = hxt_core.scan_chunked(big, degrade=True)
     check("cmpchunked.引擎契约", len(r["degraded_chunks"]) >= 1 and r["score"] >= 0)
     # CLI：大文件 compare 不超预算炸（--exit-verdict 可能 2=降级拦停，合法）

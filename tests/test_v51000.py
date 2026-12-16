@@ -85,11 +85,12 @@ def test_hr1_signal():
            "证据在积累。此外，方法在标准化。") * 3
     _orig = hxt_core.load_patterns
     try:
-        hxt_core.load_patterns = lambda *a, **kw: dict(_orig(*a, **kw), term_guards=[])
+        import scanner as _scanner
+        _scanner.load_patterns = lambda *a, **kw: dict(_orig(*a, **kw), term_guards=[])  # v5.50 拆分后 scan 经 patterns_loader 直取
         hxt_core.clear_pattern_cache()
         r0 = hxt_core.scan(bio, source_ext=".txt")
         _n0 = r0["stats"].get("zh_aifreq_count") or 0
-        hxt_core.load_patterns = _orig  # 恢复内置守卫再扫（豁免条目生效）
+        _scanner.load_patterns = _orig  # 恢复内置守卫再扫（豁免条目生效）
         hxt_core.clear_pattern_cache()
         r1 = hxt_core.scan(bio, source_ext=".txt")
         _n1 = r1["stats"].get("zh_aifreq_count") or 0
@@ -98,7 +99,7 @@ def test_hr1_signal():
         check("hr1.豁免可观测", any(g.get("hit") == "塑造" for g in r1.get("guards_applied") or []),
               "guards=%s" % [g.get("hit") for g in r1.get("guards_applied") or []][:4])
     finally:
-        hxt_core.load_patterns = _orig
+        _scanner.load_patterns = _orig
         hxt_core.clear_pattern_cache()
 
 
@@ -178,7 +179,7 @@ def test_docs():
 
 
 def test_version_and_docs():
-    check("ver.5.10.0", hxt_core.__version__ == "5.49.0", hxt_core.__version__)
+    check("ver.5.10.0", hxt_core.__version__ == "5.50.0", hxt_core.__version__)
 
 
 def main():

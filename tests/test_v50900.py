@@ -32,7 +32,8 @@ def test_thresholds_source():
     check("th.七元组", all(len(v) == 7 for v in TH.values()))
     # scan 引用同表：scan 源码不得再有内联阈值字面量（0.4/4.0/5.0 的密度比较）
     src = open(os.path.join(SCRIPTS, "hxt_core.py"), encoding="utf-8").read()
-    check("th.scan引用", "DENSITY_THRESHOLDS[" in src and src.count("_dt_") >= 8)
+    _scan_src = open(os.path.join(SCRIPTS, "scanner.py"), encoding="utf-8").read()
+    check("th.scan引用", "DENSITY_THRESHOLDS[" in _scan_src and _scan_src.count("_dt_") >= 8)  # v5.50 拆分后判定代码在 scanner
     inline = re.findall(r"em_d >= [0-9.]|zd >= [0-9.]|po >= [0-9.]|zpo >= [0-9.]", src)
     check("th.无内联字面量", not inline, str(inline))
     check("calib.同表引用", "DENSITY_THRESHOLDS" in open(
@@ -137,7 +138,7 @@ def test_docs():
 
 
 def test_version_and_docs():
-    check("ver.5.9.0", hxt_core.__version__ == "5.49.0", hxt_core.__version__)
+    check("ver.5.9.0", hxt_core.__version__ == "5.50.0", hxt_core.__version__)
     # calibrate 卫生：禁词零（permissions 验证命令口径）
     csrc = open(os.path.join(SCRIPTS, "calibrate.py"), encoding="utf-8").read()
     forbidden = [w for w in ("urllib", "requests", "socket", "subprocess", "os.environ")
