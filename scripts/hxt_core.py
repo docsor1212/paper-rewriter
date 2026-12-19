@@ -9,7 +9,7 @@
   沉淀反应）不误报。朴素词表会把它们当机器腔特征，这是本引擎的核心差异化。
 """
 
-__version__ = "5.50.0"
+__version__ = "5.51.0"
 
 import json
 import os
@@ -547,6 +547,22 @@ def build_revision_log(applied, removed, source=""):
 # 标题行加严（v1.7.0）：行内不得含句末标点/句中冒号带内容——排除
 # 「方法：回顾性分析…」结构式摘要标签行与「Results are shown in Table 1.」
 # 这类以句号结尾的正文句；编号前缀支持「1 引言」「2. Methods」「3.1 数据」。
+def _docx_text_from_xml(xml):
+    """document.xml 文本抽取（v1.3.0 口径正本，v5.51.0 抽出共享）：
+    域代码/删除文本剥除 → 段落/软换行/制表转换行 → 剥标签还原实体 →
+    连续空行压缩。布局保全回写用它做对齐口径校验——回写映射与抽取
+    必须同源同语义。"""
+    import html as _html
+    xml = re.sub(r"<w:instrText\b.*?</w:instrText>", "", xml, flags=re.S)
+    xml = re.sub(r"<w:delText\b.*?</w:delText>", "", xml, flags=re.S)
+    xml = re.sub(r"<w:p\b", "\n<w:p ", xml)
+    xml = re.sub(r"<w:br\b|<w:cr\b", "\n<w:br ", xml)
+    xml = re.sub(r"<w:tab\b", "\t<w:tab ", xml)
+    text = _html.unescape(re.sub(r"<[^>]+>", "", xml))
+    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    return text
+
+
 def _extract_docx(path):
     """docx 纯文本抽取（v1.3.0，纯标准库）：zipfile 读 word/document.xml，
     段落边界转换行，剥全部 XML 标签后还原实体。PDF 无零依赖可靠抽取，
@@ -570,14 +586,7 @@ def _extract_docx(path):
         raise ValueError(
             "输入 .docx 无法解析（文件损坏或实际不是 docx 格式）——"
             "请另存为 .docx，或转存为 UTF-8 纯文本（%s）" % e)
-    # 域代码（TOC/PAGEREF）与修订删除文本不属正文，剥除（防误报）
-    xml = re.sub(r"<w:instrText\b.*?</w:instrText>", "", xml, flags=re.S)
-    xml = re.sub(r"<w:delText\b.*?</w:delText>", "", xml, flags=re.S)
-    xml = re.sub(r"<w:p\b", "\n<w:p ", xml)
-    xml = re.sub(r"<w:br\b|<w:cr\b", "\n<w:br ", xml)
-    xml = re.sub(r"<w:tab\b", "\t<w:tab ", xml)
-    text = _html.unescape(re.sub(r"<[^>]+>", "", xml))
-    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    text = _docx_text_from_xml(xml)
     # 乱码守卫与纯文本路径同款（docx 内嵌非 UTF-8 XML 的最坏失败态）
     if text.count(chr(0xFFFD)) / max(1, len(text)) > 0.02:
         raise ValueError(
@@ -625,11 +634,151 @@ def _docx_paragraph(line):
             % escape(line))
 
 
+def _scan_doc_paragraphs(xml):
+    """线性扫描 document.xml，按嵌套深度记录每个 <w:p>…</w:p> 块的字节跨度。
+
+    返回 [(start, end)]（1-based 半开区间按 python 切片习惯 = xml[start:end]）。
+    手写深度扫描而非正则 findall：<w:p> 可嵌套于表格单元格与文本框
+    （w:txbxContent），非贪婪正则会把外层段落截断到内层闭合标签——深度计数
+    一次线性扫描天然正确。<w:p/> 自闭合段落按零长度正文处理。"""
+    blocks = []
+    depth = 0
+    start = None
+    for m in re.finditer(r"<(/?)w:p(?=[\s>/])[^>]*?(/>|>)", xml):
+        closing, selfclose = m.group(1) == "/", m.group(2) == "/>"
+        if selfclose and not closing:
+            if depth == 0:
+                blocks.append((m.start(), m.end()))
+            continue
+        if not closing:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0 and start is not None:
+                blocks.append((start, m.end()))
+                start = None
+    return blocks
+
+
+def _docx_para_text(para_xml):
+    """单段纯文本（与 _extract_docx 同语义）：剥域代码/删除文本，w:br/w:cr→
+    换行、w:tab→制表，剥标签后还原实体。"""
+    import html as _html
+    s = re.sub(r"<w:instrText\b.*?</w:instrText>", "", para_xml, flags=re.S)
+    s = re.sub(r"<w:delText\b.*?</w:delText>", "", s, flags=re.S)
+    s = re.sub(r"<w:br\b[^>]*/?>|<w:cr\b[^>]*/?>", "\n", s)
+    s = re.sub(r"<w:tab\b[^>]*/?>", "\t", s)
+    return _html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def _docx_rewrite_preserving(text, src_path, path):
+    """布局保全回写（v5.51.0，纯标准库字符串手术）：
+
+    以原 .docx 为容器，逐段落把新文本行替换进对应 <w:p> 块——表格/图片/
+    样式/编号等全部 zip 成员**按字节原样保留**（document.xml 只做段内手术，
+    其余部件一个字节都不碰）。对齐契约=行数守恒：新文本行数必须等于原文
+    抽取行数（extractor 语义：w:p→换行、段内 w:br→换行），否则抛 ValueError
+    由调用方回退最小重建模式（诚实边界：结构变动稿不假承诺）。
+
+    段内替换规则：保留 pPr（段落属性）与首个 run 的 rPr（字体），正文统一
+    重写为单 run（多行用 <w:br/> 连接）；空段落映射到空行时保持空段。
+    """
+    import zipfile, html as _html
+    from xml.sax.saxutils import escape
+    with zipfile.ZipFile(src_path) as z:
+        xml = z.read("word/document.xml").decode("utf-8", errors="replace")
+    blocks = _scan_doc_paragraphs(xml)
+    old_lines = []
+    para_of_line = []  # 行号 → (块序号, 块内行序号)
+    for bi, (s, e) in enumerate(blocks):
+        plines = _docx_para_text(xml[s:e]).split("\n")
+        for li, ln in enumerate(plines):
+            old_lines.append(ln)
+            para_of_line.append((bi, li))
+    new_lines = text.split("\n")
+    if new_lines and new_lines[-1] == "" and text.endswith("\n"):
+        new_lines = new_lines[:-1]  # 抽取器尾换行伪影（_docx_text_from_xml 恒补 \n）
+    # 对齐口径强校验：块分解必须与抽取器分解逐行一致（防压缩/边界伪影错位——
+    # 一旦错位，新文本行会落进错误的段落，图片/表格内容会被误改）
+    if "\n".join(old_lines).strip() != _docx_text_from_xml(xml).strip() \
+            or len(new_lines) != len(old_lines):
+        raise ValueError(
+            "行数不守恒或与抽取口径不一致（原文 %d 行 / 新文 %d 行）——段落结构有变动，"
+            "布局保全模式不适用" % (len(old_lines), len(new_lines)))
+    # 按块聚合新行（同块多行=段内软换行）
+    from collections import defaultdict
+    new_by_block = defaultdict(list)
+    for (bi, li), nl in zip(para_of_line, new_lines):
+        if len(new_by_block[bi]) != li:
+            raise ValueError("段落行映射错位——原文抽取与块扫描不一致")
+        new_by_block[bi].append(nl)
+
+    def _build_para(para_xml, lines):
+        nl = _XML_ILLEGAL.sub("", "\n".join(lines))
+        # run 开标签用 (?=[\s>/]) 界定：与 <w:rPr>/<w:rFonts> 等 w:r 前缀Tag 区分
+        _RUN_RX = re.compile(r"<w:r(?=[\s>/])")
+        if re.search(r"<w:(drawing|pict|object)\b", para_xml):
+            # 图形承载段永不改写（图片/形状安全）：新行必须与原文同为空行，
+            # 否则视为错位，整体回退
+            if nl.strip():
+                raise ValueError("图形承载段收到了非空新文本——对齐错位，回退")
+            return para_xml
+        if para_xml.endswith("/>"):
+            # 自闭合空段 <w:p/>：保持空段；有新文本则展开为完整段落
+            if not nl.strip():
+                return para_xml
+            return (para_xml[:-2] + ">" + "<w:r><w:t xml:space=\"preserve\">%s</w:t></w:r>"
+                    "</w:p>" % escape(nl))
+        if not nl.strip():
+            # 空段：保留头部（pPr 等），清空正文 run（空行占位语义不变）
+            m0 = _RUN_RX.search(para_xml)
+            return para_xml[:m0.start()] + "</w:p>" if m0 else para_xml
+        m_rpr = re.search(r"<w:r(?=[\s>/])[^>]*>(<w:rPr>.*?</w:rPr>)?", para_xml, re.S)
+        rpr = m_rpr.group(1) or "" if m_rpr else ""
+        parts = []
+        for k, seg in enumerate(nl.split("\n")):
+            if k:
+                parts.append("<w:br/>")
+            parts.append('<w:t xml:space="preserve">%s</w:t>' % escape(seg))
+        run = "<w:r>%s%s</w:r>" % (rpr, "".join(parts))
+        m0 = _RUN_RX.search(para_xml)
+        if m0:
+            # 保留段头（w:p 开标签+pPr+书签等），首个 run 起全部替换
+            return para_xml[:m0.start()] + run + "</w:p>"
+        return para_xml[:-6] + run + "</w:p>" if para_xml.endswith("</w:p>") else para_xml + run
+
+    out = []
+    last = 0
+    for bi, (s, e) in enumerate(blocks):
+        out.append(xml[last:s])
+        out.append(_build_para(xml[s:e], new_by_block.get(bi, [""])))
+        last = e
+    out.append(xml[last:])
+    new_xml = "".join(out)
+
+    # 容器复用：除 document.xml 外全部成员按原压缩形态复制
+    import shutil
+    tmp = path + ".tmp_docx"
+    with zipfile.ZipFile(src_path) as zin, \
+         zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/document.xml":
+                data = new_xml.encode("utf-8")
+            zout.writestr(item, data)
+    shutil.move(tmp, path)
+    return path
+
+
 def write_docx(text, path, src_path=None):
-    """把纯文本写回 .docx（v4.4.0，最小 OOXML）：每行一个段落，空行保留为
-    空段落；XML 文本节点转义并剥非法控制字符，与 _extract_docx 构成
-    roundtrip（多空行按读端压缩口径）。src_path=输入文件路径：输出与输入
-    同一文件时拒绝（docx 原地覆写=不可逆销毁原排版，文本层没有这个问题）。"""
+    """把纯文本写回 .docx（v4.4.0 最小 OOXML；v5.51.0 布局保全模式）。
+
+    src_path 提供原 .docx 且**行数守恒**时走布局保全回写（表格/图片/样式
+    字节级保留）；行数不守恒（段落结构变动）自动回退最小重建并打印说明——
+    诚实边界：重建模式不保留表格图片，复杂格式稿件请人工合并或用 .txt。
+    输出与输入同一文件时拒绝（docx 原地覆写=不可逆销毁原排版）。"""
     if not text or not text.strip():
         fail("输出内容为空——不生成空 .docx",
              hint="确认输入文件有正文；或改用 .txt 输出")
@@ -637,6 +786,19 @@ def write_docx(text, path, src_path=None):
         fail("输出路径与输入文件相同（%s）——回写会不可逆覆盖原稿"
              % path,
              hint="换一个输出文件名；保留原稿才能按边界说明人工合并复杂格式")
+    if src_path and src_path.lower().endswith(".docx") and os.path.exists(src_path):
+        import zipfile as _zf
+        try:
+            _docx_rewrite_preserving(text, src_path, path)
+            print("[docx] 布局保全回写完成（表格/图片/样式按原文档保留；行数守恒对齐）",
+                  file=sys.stderr)
+            return path
+        except ValueError as e:
+            print("[docx] %s——回退最小重建模式（表格/图片不保留，复杂格式请人工合并）"
+                  % e, file=sys.stderr)
+        except (_zf.BadZipFile, KeyError, RuntimeError, OSError) as e:
+            print("[docx] 原文档无法作容器（%s）——回退最小重建模式" % e, file=sys.stderr)
+    import zipfile
     body = (_DOCX_DOC_HEAD
             + "".join(_docx_paragraph(ln) for ln in text.splitlines())
             + _DOCX_DOC_TAIL)

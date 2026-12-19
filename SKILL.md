@@ -1,6 +1,6 @@
 ---
 name: paper-rewriter
-version: 5.50.0
+version: 5.51.0
 description: >
   Academic writing style toolkit, bilingual CN/EN: paper rewriting with AI-flavor
   self-check and style naturalization (scan reports are detection only),
@@ -43,7 +43,7 @@ and natural register — with integrity guardrails on every step.
 > (paper-polisher-pro); de-templating, model-residue cleanup, AI-flavor style
 > self-check and rewriting → this tool. Need both? Polish first, then run this pipeline.
 
-## Feature status (v5.50.0)
+## Feature status (v5.51.0)
 
 ⚠️ rows = experimental (may reject valid files; review output). **The full per-generation capability list has moved to [references/feature_status.md](references/feature_status.md)**; per-item details live in references/errors.md and topic docs. Stable highlights (all stable), grouped:
 
@@ -117,7 +117,7 @@ quick flag semantics:
 | `--terms FILE` | term list for the integrity guard (build via extract_terms.py) |
 | `--unify SHEET` | check_terms: emit a term-unified draft (advisory — review the replacement list) |
 | `--section abstract` | detect: diagnose one section in isolation (the abstract is what reviewers read first) |
-| `-o revised.docx` | `-o` on pipeline/transform/compare writes Word when the path ends in `.docx` (plain paragraphs; merge manually for complex layouts) |
+| `-o revised.docx` | `-o` on pipeline/transform/compare writes Word when the path ends in `.docx` (layout-preserving when line count is unchanged — tables/images/styles kept verbatim; auto-falls back to plain-paragraph rebuild on structure changes) |
 
 One command (self-check → cleanup → revision brief → integrity guard):
 
