@@ -52,7 +52,7 @@ def test_wiring():
     check("w.fs双语", fs.count("| v5.43 |") >= 1 and fs.count("| Stable | v5.43 |") >= 1)
 
 def test_version():
-    check("ver.5.43.0", hxt_core.__version__ == "5.51.0", hxt_core.__version__)
+    check("ver.5.43.0", hxt_core.__version__ == "5.52.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

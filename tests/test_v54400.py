@@ -35,7 +35,8 @@ def test_voice_reports():
 def test_goldset_json():
     r = run([SCRIPTS + "/goldset_check.py", "--json"])
     d = json.loads(r.stdout)
-    check("g.json ok", d.get("ok") is True and d.get("n_cases") == 8, str(d.get("n_cases")))
+    # v5.52 起 goldset 扩至 10 篇
+    check("g.json ok", d.get("ok") is True and d.get("n_cases") >= 10, str(d.get("n_cases")))
 
 def test_wiring():
     fs = open(os.path.join(ROOT, "references/feature_status.md"), encoding="utf-8").read()
@@ -44,7 +45,7 @@ def test_wiring():
     check("w.ZH交付行", "声音保持度" in zh)
 
 def test_version():
-    check("ver.5.44.0", hxt_core.__version__ == "5.51.0", hxt_core.__version__)
+    check("ver.5.44.0", hxt_core.__version__ == "5.52.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 

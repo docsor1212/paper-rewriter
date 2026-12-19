@@ -130,6 +130,31 @@ except Exception as _ce:
 if _cm_ok and not fails:
     print("cli_manifest 互操作清单对账 ✓")
 
+# ⑬ 双主文档同源闸（v5.52）：SKILL.md（EN）与 SKILL_ZH.md（ZH）结构一致性——
+# 版本行必须同版、实验性警示行/INDEX 路由/调用协议双语同在（防「中文副本
+# 自称英文版」类结构性漂移；评测 accuracy 扣分点的机制化处置）
+_sk_en = read("SKILL.md")
+_sk_zh = read("SKILL_ZH.md")
+_m_en = re.search(r"## Feature status \((v[\d.]+)\)", _sk_en)
+_m_zh = re.search(r"\*\*功能状态（(v[\d.]+)）\*\*", _sk_zh)
+if not _m_en or not _m_zh:
+    fails.append("双主文档状态行缺失（EN=%s ZH=%s）" % (bool(_m_en), bool(_m_zh)))
+elif _m_en.group(1) != _m_zh.group(1):
+    fails.append("双主文档版本行不同源: EN %s ≠ ZH %s" % (_m_en.group(1), _m_zh.group(1)))
+for _pair, _lab in ((("⚠️", "SKILL.md"), ("⚠️", "SKILL_ZH.md"))):
+    pass  # 占位：警示行检查并入下方成对判定
+for _lab, _en_frag, _zh_frag in (
+        ("实验性警示行", "⚠️", "⚠️"),
+        ("INDEX 路由", "INDEX.md", "INDEX.md"),
+        ("调用协议", "Agent invocation", "Agent 调用协议"),
+        ("跳过条件", "Skip when", "Skip when")):
+    if _en_frag not in _sk_en:
+        fails.append("SKILL.md 缺 %s（%s）" % (_lab, _en_frag))
+    if _zh_frag not in _sk_zh:
+        fails.append("SKILL_ZH.md 缺 %s（%s）" % (_lab, _zh_frag))
+if not fails:
+    print("双主文档同源闸 ✓（版本行+警示+路由+协议双语同在）")
+
 
 # ⑩ README 版本行 == 引擎版本（v5.12.0：版本信息不统一的机制收口）
 import re as _re

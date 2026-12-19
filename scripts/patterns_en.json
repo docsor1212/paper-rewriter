@@ -3,13 +3,13 @@
   "name": "patterns_en",
   "source": "Wikipedia:Signs of AI writing (2026-08 版) + 2026 公开写作研究",
   "notes": "词表命中仅代表统计倾向；term_guards 保护正当学术用法。weight=每个命中的分值。",
-  "lib_version": "5.48.0",
+  "lib_version": "5.52.0",
   "counts": {
    "vocabulary": 111,
    "term_guards": 12,
    "auto_fixes": 35,
    "aggressive_fixes": 4,
-   "regex_signals": 14
+   "regex_signals": 15
   },
   "updated_at": "2026-12-16"
  },
@@ -1086,6 +1086,14 @@
    "rationale": "「will continue to + 宏观动词」是模板化结尾展望——结论应落在本文证据上，而不是替领域做预言",
    "weight": 1.0,
    "show_hits": true
+  },
+  {
+   "cat": "en_2026",
+   "label": "2026 模型腔句式（content-marketing patterns）",
+   "weight": 0.6,
+   "pattern": "\\bthe answer lies in\\b|\\bthat'?s where .{2,40} comes in\\b|\\blet'?s (dive|jump|get) (in|into|started)\\b|\\benter [A-Z][\\w ]{1,30}:|\\bsounds? familiar\\?|\\bwhat makes .{2,40} so .{2,40}\\?",
+   "show_hits": true,
+   "rationale": "2026 代模型的高频营销腔句式（设问开场/悬停转折/邀约式祈使）——正式学术文本罕见，内容营销语体常见；学术稿命中即信号，博客类正当用法交 term_guards/user_guards 豁免"
   }
  ],
  "auto_fixes": [
