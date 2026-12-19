@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **术语批量纵深**（check_terms --batch --html 批量单页〔跨文件漂移表+逐文件表——reporter 双主题继承〕·--unify --batch 逐文件统一稿〔输出目录同名产物；--no-header 穿透；.docx 走布局保全回写〕·互斥矩阵放宽保持语义） | 稳定 | v5.54 |
 | **MCP 互操作**（scripts/mcp_server.py stdio JSON-RPC 2.0 服务器〔initialize/ping/tools list/call 完整协议；通知静默；-32601/-32602/-32700 错误码〕·四工具进程内暴露〔paper_detect/paper_transform/paper_verify/paper_compare——与 CLI 同引擎同口径；文本内联无文件系统面，2MB 上限〕·纯标准库 AST 闸·cli_manifest 挂载〔互操作双入口〕） | 稳定 | v5.53 |
 | **EN 纵深 v4**（en_2026 模型腔句式组〔设问开场/悬停转折/邀约祈使六形态——人写科研问句收紧排除；权重 0.6 带 rationale〕·EN goldset 扩至 10 篇〔case_en_ai_2026=49 分 en_2026 主导 / case_en_human_methods=0 分——故意变更流程登记〕·对账闸⑬双主文档同源〔SKILL.md/SKILL_ZH.md 版本行同版+警示/路由/协议双语同在——「中文副本自称英文版」类漂移机制化拦截〕） | 稳定 | v5.52 |
 | **docx 布局保全回写**（write_docx 容器复用模式：src 提供原 .docx 且行数守恒时，document.xml 段内字符串手术替换正文——表格/图片/样式/编号全部 zip 成员字节级保留；图形承载段永不改写；对齐口径与抽取器逐行一致强校验，不守恒自动回退最小重建并 stderr 说明——评测 completeness 扣分点直击） | 稳定 | v5.51 |
@@ -158,6 +159,7 @@
 | **Layout-preserving docx write-back** (write_docx container-reuse mode: with src docx and unchanged line count, in-paragraph string surgery replaces text only — tables/images/styles/numbering and all other zip members preserved byte-for-byte; drawing/pict/object paragraphs never rewritten; alignment verified line-by-line against the extractor's own semantics, auto-falls back to minimal rebuild with stderr note on any mismatch — closes the completeness deduction) | Stable | v5.51 |
 | **EN depth v4** (en_2026 model-voice pattern group 〔six content-marketing shapes — tightened to exclude legitimate research questions; weight 0.6 with rationale〕 · EN goldset expanded to 10 cases 〔case_en_ai_2026=49 en_2026-dominated / case_en_human_methods=0 — deliberate-change registration〕 · reconciliation gate ⑬ dual-main-doc same-source 〔SKILL.md/SKILL_ZH.md version-line parity + warning/routing/protocol bilingual presence — mechanized interception of the Chinese-copy-claims-English drift class〕) | Stable | v5.52 |
 | **MCP interoperability** (scripts/mcp_server.py stdio JSON-RPC 2.0 server 〔initialize/ping/tools list/call full protocol; notifications silent; -32601/-32602/-32700 error codes〕 · four tools exposed in-process 〔paper_detect/paper_transform/paper_verify/paper_compare — same engine and semantics as the CLI; inline text, no filesystem surface, 2MB cap〕 · stdlib-only AST gate · registered in cli_manifest 〔twin interop entry〕) | Stable | v5.53 |
+| **Term batch depth** (check_terms --batch --html single-page 〔cross-file drift table + per-file table — reporter dual-theme inherited〕 · --unify --batch per-file unified sheets 〔output dir with same-name files; --no-header respected; .docx goes through layout-preserving write-back〕 · constraint matrix relaxed with semantics kept) | Stable | v5.54 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
