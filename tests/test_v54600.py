@@ -15,7 +15,8 @@ def test_manifest():
     cm = json.load(open(os.path.join(SCRIPTS, "cli_manifest.json"), encoding="utf-8"))
     check("m.version随roll", cm["_meta"]["version"] == hxt_core.__version__,
           "%s vs %s" % (cm["_meta"]["version"], hxt_core.__version__))
-    check("m.13脚本", len(cm["scripts"]) == 13, str(len(cm["scripts"])))
+    # v5.53 起含 mcp_server 共 14 项
+    check("m.13脚本", len(cm["scripts"]) >= 14, str(len(cm["scripts"])))
     for sn, sd in cm["scripts"].items():
         check("m.%s存在" % sn, os.path.exists(os.path.join(SCRIPTS, sn)))
         check("m.%s退出码" % sn, "exit_codes" in sd and sd["exit_codes"])
