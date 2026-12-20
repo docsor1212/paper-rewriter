@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **词表共享 HR3+公文腔迭代**（learn_guards 交换格式版本化〔export 自带 lib_version+updated_at 代际戳；import 五键 schema 供应链闸+来源代际回显——共享词表演进链全程可追溯；校验正本抽共享函数 validate/import 双口〕·zh 公文腔 +8〔压茬推进/挂图作战/对表对标/踔厉奋发/勇毅前行/笃行不怠/久久为功/善作善成〕·goldset 公文腔样例 67→79 故意变更登记·customization.md 交换代际说明） | 稳定 | v5.56 |
 | **随包可复验**（selfcheck 语料自验三件〔S3.演示语料随包 ≥8 篇/S3.goldset 基准 10 篇逐字段在包内对账/S3.人稿零触发直探——校准方法链+行为基准任何安装可复验〕·README 复现命令链自证） | 稳定 | v5.55 |
 | **术语批量纵深**（check_terms --batch --html 批量单页〔跨文件漂移表+逐文件表——reporter 双主题继承〕·--unify --batch 逐文件统一稿〔输出目录同名产物；--no-header 穿透；.docx 走布局保全回写〕·互斥矩阵放宽保持语义） | 稳定 | v5.54 |
 | **MCP 互操作**（scripts/mcp_server.py stdio JSON-RPC 2.0 服务器〔initialize/ping/tools list/call 完整协议；通知静默；-32601/-32602/-32700 错误码〕·四工具进程内暴露〔paper_detect/paper_transform/paper_verify/paper_compare——与 CLI 同引擎同口径；文本内联无文件系统面，2MB 上限〕·纯标准库 AST 闸·cli_manifest 挂载〔互操作双入口〕） | 稳定 | v5.53 |
@@ -162,6 +163,7 @@
 | **MCP interoperability** (scripts/mcp_server.py stdio JSON-RPC 2.0 server 〔initialize/ping/tools list/call full protocol; notifications silent; -32601/-32602/-32700 error codes〕 · four tools exposed in-process 〔paper_detect/paper_transform/paper_verify/paper_compare — same engine and semantics as the CLI; inline text, no filesystem surface, 2MB cap〕 · stdlib-only AST gate · registered in cli_manifest 〔twin interop entry〕) | Stable | v5.53 |
 | **Term batch depth** (check_terms --batch --html single-page 〔cross-file drift table + per-file table — reporter dual-theme inherited〕 · --unify --batch per-file unified sheets 〔output dir with same-name files; --no-header respected; .docx goes through layout-preserving write-back〕 · constraint matrix relaxed with semantics kept) | Stable | v5.54 |
 | **In-package reproducibility** (selfcheck corpus self-verification trio 〔S3 bundled-corpus presence ≥8 / S3 goldset baseline 10 cases verified field-by-field in-package / S3 human-corpus zero-trigger direct probe — calibration method chain + behavioral baseline reproducible on any install〕 · README reproduction-command chain) | Stable | v5.55 |
+| **Lexicon sharing HR3 + officialese iteration** (learn_guards exchange format versioning 〔export ships lib_version+updated_at lineage stamps; import five-key schema supply-chain gate + source-lineage echo — shared-lexicon evolution fully traceable; validation core extracted for validate/import dual use〕 · zh officialese +8 · goldset officialese case 67→79 deliberate-change registration · customization.md exchange-lineage doc) | Stable | v5.56 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
