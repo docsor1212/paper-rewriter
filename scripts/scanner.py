@@ -540,7 +540,10 @@ def scan(text, lang=None, profile="academic", source_ext="",
             w = entry["w"]
             flags = re.IGNORECASE if not zh_mode else 0
             # 中文无词边界：裸子串匹配，正当用法交给 term_guards 豁免；
-            # 英文用 \b 防止 delve 误命中 diligently 这类长词内部
+            # 英文用 \b 防止 delve 误命中 diligently 这类长词内部。
+            # v5.57.0 实测结论：合并单遍正则会因 finditer 非重叠消费丢掉
+            # 「词组+词组内嵌词」的历史双计口径（goldset 6 项漂移实锤）——
+            # 分数语义稳定优先于微优化，逐词扫保持；线性复杂度基线见 faq。
             pat = re.escape(w) if zh_mode else r"\b" + re.escape(w) + r"\b"
             for m in re.finditer(pat, text, flags):
                 s, e = m.span()
