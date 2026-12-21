@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **重构三期·拆分二期**（scripts/errors.py〔CliError/fail 正本，io/docx/hxt 同对象〕+scripts/io_layer.py〔读取/转码/PDF 直读家族——read_text 按扩展名路由 docx/pdf；io→docx 单向〕+scripts/docx_layer.py〔docx 读写全家含布局保全〕——hxt_core 1301→536 行薄壳化进行时；死代码清偿〔_MD_* 旧副本〕；api 同一性 is 断言+依赖面收敛 AST 闸〔三件均无 hxt_core 反向依赖〕） | 稳定 | v5.58 |
 | **收官对账+性能纵深**（faq Q20-22〔均匀性信号/MCP 接入/性能基线〕·线性复杂度护栏测试〔1MB<15s，实测 1.7s 留 8x 余量〕·性能基线入档〔zh 1MB≈1.7s/EN 1MB≈3.8s/5MB 分块≈10.7s——实测报告；合并正则实验结论留档 v6_candidates〕·v6.0 major 候选清单定稿〔拆分二期 I/O/词表缓存升级/MCP 工具面扩展〕） | 稳定 | v5.57 |
 | **词表共享 HR3+公文腔迭代**（learn_guards 交换格式版本化〔export 自带 lib_version+updated_at 代际戳；import 五键 schema 供应链闸+来源代际回显——共享词表演进链全程可追溯；校验正本抽共享函数 validate/import 双口〕·zh 公文腔 +8〔压茬推进/挂图作战/对表对标/踔厉奋发/勇毅前行/笃行不怠/久久为功/善作善成〕·goldset 公文腔样例 67→79 故意变更登记·customization.md 交换代际说明） | 稳定 | v5.56 |
 | **随包可复验**（selfcheck 语料自验三件〔S3.演示语料随包 ≥8 篇/S3.goldset 基准 10 篇逐字段在包内对账/S3.人稿零触发直探——校准方法链+行为基准任何安装可复验〕·README 复现命令链自证） | 稳定 | v5.55 |
@@ -166,6 +167,7 @@
 | **In-package reproducibility** (selfcheck corpus self-verification trio 〔S3 bundled-corpus presence ≥8 / S3 goldset baseline 10 cases verified field-by-field in-package / S3 human-corpus zero-trigger direct probe — calibration method chain + behavioral baseline reproducible on any install〕 · README reproduction-command chain) | Stable | v5.55 |
 | **Lexicon sharing HR3 + officialese iteration** (learn_guards exchange format versioning 〔export ships lib_version+updated_at lineage stamps; import five-key schema supply-chain gate + source-lineage echo — shared-lexicon evolution fully traceable; validation core extracted for validate/import dual use〕 · zh officialese +8 · goldset officialese case 67→79 deliberate-change registration · customization.md exchange-lineage doc) | Stable | v5.56 |
 | **Closing reconciliation + performance depth** (faq Q20-22 〔uniformity signal / MCP access / performance baseline〕 · linear-complexity guard test 〔1MB<15s, measured 1.7s with 8x headroom〕 · performance baseline recorded 〔zh 1MB≈1.7s / EN 1MB≈3.8s / 5MB chunked≈10.7s — measured; combined-regex experiment conclusion archived in v6_candidates〕 · v6.0 major candidate list finalized 〔split phase-2 I/O / lexicon cache upgrade / MCP tool surface〕) | Stable | v5.57 |
+| **Refactor phase 3, split 2** (scripts/errors.py 〔CliError/fail canonical — io/docx/hxt share the same objects〕 + scripts/io_layer.py 〔read/transcode/PDF-read family — read_text routes docx/pdf by extension; one-way io→docx〕 + scripts/docx_layer.py 〔whole docx family incl. layout-preserving write-back〕 — hxt_core 1301→536 lines, shell-ification in progress; dead code cleared 〔stale _MD_ copies〕; api identity `is` assertions + dependency-surface AST gate 〔all three free of hxt_core reverse dependency〕) | Stable | v5.58 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

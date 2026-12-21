@@ -189,7 +189,7 @@ def test_evaluator_auditor_fixes():
         check("fix.resume 单用提示", r.returncode == 0
               and "仅在 --batch 下生效" in r.stderr, r.stderr[-100:])
     # 评测员 P2-4：pdf_gate_error docstring 4 处口径
-    src = open(os.path.join(SCRIPTS, "hxt_core.py"), encoding="utf-8").read()
+    src = open(os.path.join(SCRIPTS, "io_layer.py"), encoding="utf-8").read()  # v5.58 拆分迁移
     check("fix.门闸收拢口径=4 处", "4 处调用点" in src and "6 处调用点" not in src)
     # 评测员 P2-6：批量错误行不再 60 字截断（人话化处置段保留）
     d2 = open(os.path.join(SCRIPTS, "detect.py"), encoding="utf-8").read()
