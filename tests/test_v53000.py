@@ -17,7 +17,10 @@ def check(name, cond, detail=""):
 
 def test_equivalence():
     d1 = hxt_core.load_patterns("zh")
-    check("e.缓存共享", d1 is patterns_loader._PATTERN_CACHE["zh"])
+    # v5.59.0 键升级为 (lang, extra, 词表 mtime+size, 守卫 mtime+size)——按 lang 位定位
+    _zk = next(k for k in patterns_loader._PATTERN_CACHE
+               if isinstance(k, tuple) and k[0] == "zh")
+    check("e.缓存共享", d1 is patterns_loader._PATTERN_CACHE[_zk])
     hxt_core.clear_pattern_cache()
     check("e.clear委托", len(patterns_loader._PATTERN_CACHE) == 0)
     check("e.薄包装en", len(hxt_core.load_patterns("en")["vocabulary"]) > 50)
@@ -47,7 +50,7 @@ def test_wiring():
     check("w.markers指loader", '"scripts/patterns_loader.py"' in mk)
 
 def test_version():
-    check("ver.5.30.0", hxt_core.__version__ == "5.58.0", hxt_core.__version__)
+    check("ver.5.30.0", hxt_core.__version__ == "5.59.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
