@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **v6.0.0 major·薄壳化收官**（scripts/runtime.py 承载运行时件全家〔修订日志/输出分发/建议工作单/线索提示/批量断点状态机/风格画像/词表审计/CLI 统一入口〕——hxt_core 547→74 行薄壳〔版本+patterns 包装+五块再导出〕·_ver() 懒取避免模块级环〔守卫测试登记例外〕·runtime.py 入 derive 品牌替换清单〔用户可见串〕·十进制版本规则 5.59→6.0.0 进位） | 稳定 | v6.0 |
 | **词表缓存升级**（patterns_loader 重复初始化清偿〔_PATTERN_CACHE 双行赋值=12-16 评测 accuracy 扣分点直击——源级 grep 闸〕·缓存键升级〔(lang,extra,词表 mtime+size,守卫 mtime+size)——文件变更自动失效重建，learn_guards 热更新与外挂词表编辑免手动 clear；clear 语义保留〕·v53000 缓存等价清单随键形态更新） | 稳定 | v5.59 |
 | **重构三期·拆分二期**（scripts/errors.py〔CliError/fail 正本，io/docx/hxt 同对象〕+scripts/io_layer.py〔读取/转码/PDF 直读家族——read_text 按扩展名路由 docx/pdf；io→docx 单向〕+scripts/docx_layer.py〔docx 读写全家含布局保全〕——hxt_core 1301→536 行薄壳化进行时；死代码清偿〔_MD_* 旧副本〕；api 同一性 is 断言+依赖面收敛 AST 闸〔三件均无 hxt_core 反向依赖〕） | 稳定 | v5.58 |
 | **收官对账+性能纵深**（faq Q20-22〔均匀性信号/MCP 接入/性能基线〕·线性复杂度护栏测试〔1MB<15s，实测 1.7s 留 8x 余量〕·性能基线入档〔zh 1MB≈1.7s/EN 1MB≈3.8s/5MB 分块≈10.7s——实测报告；合并正则实验结论留档 v6_candidates〕·v6.0 major 候选清单定稿〔拆分二期 I/O/词表缓存升级/MCP 工具面扩展〕） | 稳定 | v5.57 |
@@ -170,6 +171,7 @@
 | **Closing reconciliation + performance depth** (faq Q20-22 〔uniformity signal / MCP access / performance baseline〕 · linear-complexity guard test 〔1MB<15s, measured 1.7s with 8x headroom〕 · performance baseline recorded 〔zh 1MB≈1.7s / EN 1MB≈3.8s / 5MB chunked≈10.7s — measured; combined-regex experiment conclusion archived in v6_candidates〕 · v6.0 major candidate list finalized 〔split phase-2 I/O / lexicon cache upgrade / MCP tool surface〕) | Stable | v5.57 |
 | **Refactor phase 3, split 2** (scripts/errors.py 〔CliError/fail canonical — io/docx/hxt share the same objects〕 + scripts/io_layer.py 〔read/transcode/PDF-read family — read_text routes docx/pdf by extension; one-way io→docx〕 + scripts/docx_layer.py 〔whole docx family incl. layout-preserving write-back〕 — hxt_core 1301→536 lines, shell-ification in progress; dead code cleared 〔stale _MD_ copies〕; api identity `is` assertions + dependency-surface AST gate 〔all three free of hxt_core reverse dependency〕) | Stable | v5.58 |
 | **Lexicon cache upgrade** (patterns_loader duplicate-init cleared 〔double `_PATTERN_CACHE = {}` — the 12-16 eval accuracy deduction, source-level grep gate〕 · cache-key upgrade 〔(lang, extra, lexicon mtime+size, guards mtime+size) — any file change auto-invalidates, learn_guards hot-update and external-lexicon edits no longer need manual clear; clear semantics preserved〕 · v53000 cache-equivalence checklist updated with the new key shape) | Stable | v5.59 |
+| **v6.0.0 major — shell-ification completed** (scripts/runtime.py hosts the whole runtime utility family 〔revision log/output dispatch/suggestion sheets/hints/batch state machine/style profile/patterns audit/CLI unified entry〕 — hxt_core 547→74 lines thin shell 〔version + patterns wrappers + five re-export blocks〕 · _ver() lazy accessor avoids the module-level cycle 〔documented exception in the gate〕 · runtime.py added to the derive brand-replacement list 〔user-visible strings〕 · decimal version rule 5.59→6.0.0 carried) | Stable | v6.0 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
