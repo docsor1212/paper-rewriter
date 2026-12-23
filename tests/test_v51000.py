@@ -179,7 +179,7 @@ def test_docs():
 
 
 def test_version_and_docs():
-    check("ver.5.10.0", hxt_core.__version__ == "6.0.0", hxt_core.__version__)
+    check("ver.5.10.0", hxt_core.__version__ == "6.1.0", hxt_core.__version__)
 
 
 def main():

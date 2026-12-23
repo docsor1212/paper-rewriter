@@ -28,7 +28,8 @@ def test_protocol():
     check("p.协议版本", byid[1]["result"]["protocolVersion"] == "2025-06-18")
     check("p.ping", byid[2]["result"] == {})
     names = [t["name"] for t in byid[3]["result"]["tools"]]
-    check("p.四工具清单", names == ["paper_detect", "paper_transform", "paper_verify", "paper_compare"])
+    check("p.七工具清单", names == ["paper_detect", "paper_transform", "paper_verify", "paper_compare",
+                                   "paper_check_stats", "paper_check_terms", "paper_plan"])  # v6.1 扩展
     sch = byid[3]["result"]["tools"][0]["inputSchema"]
     check("p.入参 schema", sch.get("required") == ["text"])
 
@@ -79,8 +80,9 @@ def test_zero_dependency():
             mods.update(a.name for a in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             mods.add(node.module)
-    check("z.仅标准库+包内模块", mods <= {"json", "os", "sys", "hxt_core", "voice", "transform", "verify"},
-          str(sorted(mods)))
+    check("z.仅标准库+包内模块", mods <= {"json", "os", "sys", "hxt_core", "voice", "transform", "verify",
+                                   "check_stats", "check_terms", "plan"}, str(sorted(mods)))  # v6.1 三工具模块
+
 
 if __name__ == "__main__":
     test_protocol()

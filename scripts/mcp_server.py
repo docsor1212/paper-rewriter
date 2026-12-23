@@ -84,6 +84,39 @@ def _tool_compare(original, revised):
             "honest_note": "分数降了声音也要还在——三指标判级见 stylecheck"}
 
 
+def _tool_check_stats(text, tolerance=0.3):
+    import check_stats as _cs
+    out = {
+        "percent_sums": _cs.check_percent_sums(text, tolerance=tolerance),
+        "group_ns": _cs.check_group_ns(text),
+        "p_style": _cs.check_p_style(text),
+    }
+    n = sum(len(v) if isinstance(v, list) else (1 if v else 0)
+            for v in out.values())
+    return {"issues": out, "total": n,
+            "honest_note": "统计一致性核对；百分比的容差默认 0.3 个百分点"}
+
+
+def _tool_check_terms(text, pack=None):
+    import check_terms as _ct
+    groups = [g for g in _ct._TERM_GROUPS
+              if pack is None or g["pack"] == pack]  # 原始组（dict 变体结构）
+    rs = _ct.find_group_inconsistencies(_ct.strip_header_block(text), groups)
+    return {"inconsistencies": [{"pack": x.get("pack", ""),
+                                 "variants": x.get("variants", {}),
+                                 "suggestion": x.get("suggestion", "")}
+                                for x in rs[:10]],
+            "total": len(rs),
+            "honest_note": "统一稿请走 CLI check_terms --unify（替换清单复核后采用）"}
+
+
+def _tool_plan(text, top=15):
+    import plan as _plan
+    rows = _plan.build_queue(text, top=top)
+    return {"queue": rows[:top], "total": len(rows),
+            "honest_note": "句级深改计划；handoff 交接单走 CLI plan.py --handoff"}
+
+
 TOOLS = [
     {"name": "paper_detect",
      "description": "风格自查诊断：返回风格特征分/档位/命中类别/改写建议（本地启发式，非任何官方检测分数）",
@@ -109,9 +142,31 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {
          "original": {"type": "string"}, "revised": {"type": "string"}},
          "required": ["original", "revised"]}},
+    {"name": "paper_check_stats",
+     "description": "统计一致性：百分比求和/组间 n 与 P 风格核对（tolerance 可调）",
+     "inputSchema": {"type": "object", "properties": {
+         "text": {"type": "string"},
+         "tolerance": {"type": "number", "description": "百分点容差，缺省 0.3"}},
+         "required": ["text"]}},
+    {"name": "paper_check_terms",
+     "description": "术语一致性：八域变体组组内不一致核对（pack 可选域过滤）",
+     "inputSchema": {"type": "object", "properties": {
+         "text": {"type": "string"},
+         "pack": {"type": "string", "description": "只查指定域（如 心血管）；缺省全量"}},
+         "required": ["text"]}},
+    {"name": "paper_plan",
+     "description": "句级深改计划：P0 队列（top 可调）——深改执行由 agent 按指南进行",
+     "inputSchema": {"type": "object", "properties": {
+         "text": {"type": "string"},
+         "top": {"type": "integer", "description": "队列长度，缺省 15"}},
+         "required": ["text"]}},
 ]
 
 _DISPATCH = {
+    "paper_check_stats": lambda a: _tool_check_stats(
+        a["text"], tolerance=float(a.get("tolerance", 0.3))),
+    "paper_check_terms": lambda a: _tool_check_terms(a["text"], pack=a.get("pack")),
+    "paper_plan": lambda a: _tool_plan(a["text"], top=int(a.get("top", 15))),
     "paper_detect": lambda a: _tool_detect(
         a["text"], lang=a.get("lang") or None, profile=a.get("profile", "academic")),
     "paper_transform": lambda a: _tool_transform(
@@ -161,6 +216,12 @@ def _handle(req):
             return {"jsonrpc": "2.0", "id": rid, "result": {
                 "content": [{"type": "text", "text": json.dumps(
                     {"error": str(e)}, ensure_ascii=False)}], "isError": True}}
+        except KeyError as e:
+            # 缺参/参数名错 → isError 结果（协议健壮性：工具层异常不得崩服务器，
+            # v6.1.0 —— MCP 规范工具调用错误以 isError 结果回传）
+            return {"jsonrpc": "2.0", "id": rid, "result": {
+                "content": [{"type": "text", "text": json.dumps(
+                    {"error": "缺少参数 %s" % e}, ensure_ascii=False)}], "isError": True}}
     return {"jsonrpc": "2.0", "id": rid, "error": {"code": -32601,
             "message": "方法不存在: %s" % method}}
 

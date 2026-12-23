@@ -82,7 +82,7 @@ def test_behavior_smoke():
 
 def test_version_scheme():
     # 十进制规则：6.0.0 为 major 进位（5.59 后不发 5.60）
-    check("v.major 进位", hxt_core.__version__.startswith("6.0."))
+    check("v.major 进位", hxt_core.__version__.startswith("6."))  # 6.0 进位后 6.x 系
 
 if __name__ == "__main__":
     test_identity()
