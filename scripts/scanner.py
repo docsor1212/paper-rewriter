@@ -824,6 +824,24 @@ def _structural_stats(text, sentences, lang):
                 stats["notes"].append(
                     "词汇丰富度跨段波动极小（TTR 极差 %.2f，%d 段）——统计倾向信号，"
                     "非检测结论" % (_rng, len(_ttrs)))
+    # v6.2.0 论证流统计（纯信息层，IDEALENS idea-provenance 方向的本地化尝试）：
+    # 段间逻辑连接词分布（每段连接词数/均值）。**不设阈值不评分**——随包语料
+    # 实测无分离证据（AI 样本 cv 1.29-1.46 与人写重叠；人稿多为全零连接词，
+    # cv 无意义），原型在自造均匀样本上的「分离」属自造样本假象。数据透出供
+    # 深改 agent 参考论证节奏；诚实口径见 calibration.md。
+    if paras:
+        _ZH_CONN = ["因此", "然而", "此外", "同时", "进而", "总之", "综上", "由此可见",
+                    "换言之", "首先", "其次", "最后", "并且", "而且", "但"]
+        _EN_CONN = ["however", "therefore", "moreover", "furthermore", "in addition",
+                    "thus", "nevertheless", "overall", "in conclusion"]
+        _pc = []
+        for _p in paras:
+            n = sum(len(re.findall(re.escape(w), _p)) for w in _ZH_CONN)
+            n += sum(len(re.findall(r"\b" + w + r"\b", _p, re.IGNORECASE))
+                     for w in _EN_CONN)
+            _pc.append(n)
+        stats["para_flow"] = _pc
+        stats["para_flow_mean"] = round(sum(_pc) / len(_pc), 2) if len(_pc) >= 4 else None
     n_conn = 0
     if lang in ("zh", "mix"):
         for w in _ZH_CONNECTORS:

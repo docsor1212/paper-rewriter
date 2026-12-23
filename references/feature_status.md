@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **论证流统计（信息层）**（scanner para_flow/para_flow_mean〔段间逻辑连接词分布数据透出——IDEALENS 论证级方向本地化尝试〕·**不设阈值不评分**：随包语料实测无分离证据，自造均匀样本的「分离」=自造样本假象（校准纪律回炉如实入档 calibration.md）·faq Q23） | 稳定 | v6.2 |
 | **MCP 工具面扩展**（mcp_server 七工具〔+paper_check_stats/paper_check_terms/paper_plan——统计一致性/术语一致性/句级深改计划进程内暴露；pack 域过滤/top 可调〕·协议健壮性〔缺参 KeyError→isError 结果不崩服务器〕·v55300 时代断言随七工具更新〔清单+模块白名单〕） | 稳定 | v6.1 |
 | **v6.0.0 major·薄壳化收官**（scripts/runtime.py 承载运行时件全家〔修订日志/输出分发/建议工作单/线索提示/批量断点状态机/风格画像/词表审计/CLI 统一入口〕——hxt_core 547→74 行薄壳〔版本+patterns 包装+五块再导出〕·_ver() 懒取避免模块级环〔守卫测试登记例外〕·runtime.py 入 derive 品牌替换清单〔用户可见串〕·十进制版本规则 5.59→6.0.0 进位） | 稳定 | v6.0 |
 | **词表缓存升级**（patterns_loader 重复初始化清偿〔_PATTERN_CACHE 双行赋值=12-16 评测 accuracy 扣分点直击——源级 grep 闸〕·缓存键升级〔(lang,extra,词表 mtime+size,守卫 mtime+size)——文件变更自动失效重建，learn_guards 热更新与外挂词表编辑免手动 clear；clear 语义保留〕·v53000 缓存等价清单随键形态更新） | 稳定 | v5.59 |
@@ -174,6 +175,7 @@
 | **Lexicon cache upgrade** (patterns_loader duplicate-init cleared 〔double `_PATTERN_CACHE = {}` — the 12-16 eval accuracy deduction, source-level grep gate〕 · cache-key upgrade 〔(lang, extra, lexicon mtime+size, guards mtime+size) — any file change auto-invalidates, learn_guards hot-update and external-lexicon edits no longer need manual clear; clear semantics preserved〕 · v53000 cache-equivalence checklist updated with the new key shape) | Stable | v5.59 |
 | **v6.0.0 major — shell-ification completed** (scripts/runtime.py hosts the whole runtime utility family 〔revision log/output dispatch/suggestion sheets/hints/batch state machine/style profile/patterns audit/CLI unified entry〕 — hxt_core 547→74 lines thin shell 〔version + patterns wrappers + five re-export blocks〕 · _ver() lazy accessor avoids the module-level cycle 〔documented exception in the gate〕 · runtime.py added to the derive brand-replacement list 〔user-visible strings〕 · decimal version rule 5.59→6.0.0 carried) | Stable | v6.0 |
 | **MCP tool-surface expansion** (mcp_server seven tools 〔+paper_check_stats/paper_check_terms/paper_plan — statistical consistency/term consistency/sentence-level rewrite-queue exposed in-process; pack filter/top tunable〕 · protocol robustness 〔missing-arg KeyError → isError result, server never crashes〕 · v55300 era assertions updated 〔tool list + module whitelist〕) | Stable | v6.1 |
+| **Argument-flow statistics (info layer)** (scanner para_flow/para_flow_mean 〔per-paragraph logical-connector distribution — localized attempt at the idea-level detection direction〕 · **no threshold, no scoring**: bundled-corpus measurement shows no separation; the prototype's "separation" on self-made uniform samples = the self-made-sample fallacy (recorded honestly in calibration.md) · faq Q23) | Stable | v6.2 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 

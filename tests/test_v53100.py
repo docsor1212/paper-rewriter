@@ -30,7 +30,7 @@ def test_wiring():
     check("w.api注", "density.py" in api)
 
 def test_version():
-    check("ver.5.31.0", hxt_core.__version__ == "6.1.0", hxt_core.__version__)
+    check("ver.5.31.0", hxt_core.__version__ == "6.2.0", hxt_core.__version__)
 
 def main():
     for fn in (test_single_source, test_wiring, test_version):
