@@ -61,6 +61,9 @@ margin:2px 4px 2px 0;background:var(--pillbg)}
 .footlink{color:var(--faint)}
 .pagefoot{margin-top:24px;padding-top:12px;border-top:1px solid var(--row);
 color:var(--faint);font-size:12px;text-align:center}
+.toc a{display:inline-block;margin:2px 8px 2px 0;font-size:12px;
+color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--border)}
+.toc a:hover{color:var(--text)}
 
 @media print {
   :root{color-scheme:light;--bg:#fff;--card:#fff;--border:#ccc;--text:#111;
@@ -71,6 +74,7 @@ color:var(--faint);font-size:12px;text-align:center}
   .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
   h1, h2 { page-break-after: avoid; }
   .foot { font-size: 9px; }
+  .toc { display: none; }
 }
 """
 
@@ -125,10 +129,37 @@ def _integrity_card(verify_result):
             % (vcls, verdict, esc(meta), "".join(rows)))
 
 
-def _page(title, body):
+def _page(title, body, toc_min_cards=6):
+    """组装整页（v6.4.0）：card 数 ≥ toc_min_cards 时自动注入锚点目录——
+    长报告（体检/批量/逐句归因）首屏直达任意分节；纯 HTML 零 JS，
+    打印时隐藏（@media print .toc）。"""
+    import re as _re
+    n_cards = len(_re.findall(r"<div class='card'", body))
+    nav = ""
+    if n_cards >= toc_min_cards:
+        items = []
+        _idx = [0]
+
+        def _tag(m):
+            # 单遍 re.sub 回调（v6.4.1 修正）：迭代切片注入 id 会让后续偏移
+            # 全部过期（多卡 body 从第 N 卡开始损坏，L 锚被吞）——回调式
+            # 单遍替换位置恒新鲜。
+            label = (m.group(1) or m.group(2) or "").strip()[:38]
+            cid = "sec%d" % _idx[0]
+            _idx[0] += 1
+            if label:
+                items.append("<a href='#%s'>%s</a>" % (cid, esc(label)))
+            return m.group(0).replace("<div class='card'",
+                                      "<div class='card' id='%s'" % cid, 1)
+
+        body = _re.sub(r"<div class='card'><h1>([^<]+)</h1>|"
+                       r"<div class='card'><h2>([^<]+)</h2>", _tag, body)
+        if items:
+            nav = ("<div class='card toc'><h2>本页目录（%d 节）</h2>%s</div>"
+                   % (len(items), "".join(items)))
     return ("<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'>"
-            "<title>%s</title><style>%s</style></head><body><div class='wrap'>%s</div></body></html>"
-            % (esc(title), _CSS, body))
+            "<title>%s</title><style>%s</style></head><body><div class='wrap'>%s%s</div></body></html>"
+            % (esc(title), _CSS, nav, body))
 
 
 import datetime

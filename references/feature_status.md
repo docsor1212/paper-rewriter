@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **报告交互纵深**（_page 长报告锚点目录〔card≥6 自动注入本页目录——纯 HTML 零 JS；h1/h2 卡直达锚点；打印 @media print 隐藏；暗色变量共存〕·短报告不注入） | 稳定 | v6.4 |
 | **2026Q4 新模型特征库 v5**（en_2026 组补充句对拔高式〔X isn't just Y. It's Z——slop 社区实证形态；人写对照零触发〕·em-dash 阈值 2026 外部实测佐证〔前沿模型 9/千词仍超现役 5.0 档——阈值维持，佐证入档 calibration.md〕·zh 侧无证据不加词〔诚实口径〕） | 稳定 | v6.3 |
 | **论证流统计（信息层）**（scanner para_flow/para_flow_mean〔段间逻辑连接词分布数据透出——IDEALENS 论证级方向本地化尝试〕·**不设阈值不评分**：随包语料实测无分离证据，自造均匀样本的「分离」=自造样本假象（校准纪律回炉如实入档 calibration.md）·faq Q23） | 稳定 | v6.2 |
 | **MCP 工具面扩展**（mcp_server 七工具〔+paper_check_stats/paper_check_terms/paper_plan——统计一致性/术语一致性/句级深改计划进程内暴露；pack 域过滤/top 可调〕·协议健壮性〔缺参 KeyError→isError 结果不崩服务器〕·v55300 时代断言随七工具更新〔清单+模块白名单〕） | 稳定 | v6.1 |
@@ -178,6 +179,7 @@
 | **MCP tool-surface expansion** (mcp_server seven tools 〔+paper_check_stats/paper_check_terms/paper_plan — statistical consistency/term consistency/sentence-level rewrite-queue exposed in-process; pack filter/top tunable〕 · protocol robustness 〔missing-arg KeyError → isError result, server never crashes〕 · v55300 era assertions updated 〔tool list + module whitelist〕) | Stable | v6.1 |
 | **Argument-flow statistics (info layer)** (scanner para_flow/para_flow_mean 〔per-paragraph logical-connector distribution — localized attempt at the idea-level detection direction〕 · **no threshold, no scoring**: bundled-corpus measurement shows no separation; the prototype's "separation" on self-made uniform samples = the self-made-sample fallacy (recorded honestly in calibration.md) · faq Q23) | Stable | v6.2 |
 | **2026Q4 new-model signal library v5** (en_2026 group gains the paired-elevation shape 〔X isn't just Y. It's Z — slop-community evidenced; zero triggers on the human control〕 · em-dash threshold externally corroborated 〔frontier models emit ~9/1k words even when told not to — above the current 5.0 tier; threshold unchanged, evidence archived in calibration.md〕 · zh side: no additions without evidence 〔honest scope〕) | Stable | v6.3 |
+| **Report interaction depth** (_page long-report anchor TOC 〔auto-injected at ≥6 cards — pure HTML zero-JS; h1/h2 cards get direct anchors; hidden in @media print; dark-theme variables coexist〕 · short reports unaffected) | Stable | v6.4 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
