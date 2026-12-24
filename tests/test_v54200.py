@@ -63,7 +63,7 @@ def test_wiring():
     check("w.errors矩阵", "v5.41/5.42" in errs)
 
 def test_version():
-    check("ver.5.42.0", hxt_core.__version__ == "6.2.0", hxt_core.__version__)
+    check("ver.5.42.0", hxt_core.__version__ == "6.3.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
