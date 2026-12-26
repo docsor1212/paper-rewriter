@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **收官对账+性能复测**（faq Q22 基线复测入档〔zh 1MB≈2.0s/EN≈4.1s/5MB 分块≈14.6s——词表扩容后同口径；仍线性〕·性能护栏复测〔1MB<25s〕·faq Q24 第二程总账·v7 第三程候选清单定稿〔跨模型家族分层/行为信号/MCP 纵深〕） | 稳定 | v6.7 |
 | **可发现性纵深**（scripts/make_llms.py 仓库 llms.txt 生成器〔llmstxt 规约：标题/摘要/Scripts/Key docs/Verification 五节——源=cli_manifest.json+SKILL 头部单一来源派生；仓库资产非发布包内〕·cli_manifest 挂载第 15 项） | 稳定 | v6.6 |
 | **规模与并发纵深**（pipeline --batch --jobs 并发 worker〔1=顺序缺省；上限 8 收拢；ThreadPool 保序执行+等价性实测〔并发=顺序输出逐字节一致〕·内存预算断言〔worker×最大文件×3 超 60% 系统内存自动降回 1——硬编码闸跳不过〕·argparse help 百分号转义〔裸 % 系 → %%：--help 崩溃修复〕） | 稳定 | v6.5 |
 | **报告交互纵深**（_page 长报告锚点目录〔card≥6 自动注入本页目录——纯 HTML 零 JS；h1/h2 卡直达锚点；打印 @media print 隐藏；暗色变量共存〕·短报告不注入） | 稳定 | v6.4 |
@@ -184,6 +185,7 @@
 | **Report interaction depth** (_page long-report anchor TOC 〔auto-injected at ≥6 cards — pure HTML zero-JS; h1/h2 cards get direct anchors; hidden in @media print; dark-theme variables coexist〕 · short reports unaffected) | Stable | v6.4 |
 | **Scale & concurrency depth** (pipeline --batch --jobs concurrent workers 〔1=sequential default; cap 8 clamped; ThreadPool order-preserving with byte-identical sequential/concurrent output verified〕 · memory-budget assertion 〔workers×max-file×3 over 60% system RAM auto-downgrades to 1 — hardcoded gate〕 · argparse help percent escaping 〔bare % → %%: --help crash fixed〕) | Stable | v6.5 |
 | **Discoverability depth** (scripts/make_llms.py repo llms.txt generator 〔llmstxt.org spec: title/summary/Scripts/Key docs/Verification sections — derived single-source from cli_manifest.json + SKILL head; repo asset, not in the release package〕 · cli_manifest mounts item 15) | Stable | v6.6 |
+| **Closing reconciliation + performance re-test** (faq Q22 baseline re-measured 〔zh 1MB≈2.0s/EN≈4.1s/5MB chunked≈14.6s — same methodology after lexicon growth; still linear〕 · performance guard re-run 〔1MB<25s〕 · faq Q24 second-sprint ledger · v7 third-sprint candidate list 〔cross-model-family layering/behavioral signals/MCP depth〕) | Stable | v6.7 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
