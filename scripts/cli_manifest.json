@@ -1,7 +1,7 @@
 {
  "_meta": {
   "note": "机器可读 CLI 清单（v5.46.0 互操作预备）：脚本/一句话职责/退出码契约/关键参数——agent 与 CI 消费的单一入口；与 references/api.md、errors.md 对账（闸内建）",
-  "version": "6.5.0"
+  "version": "6.6.0"
  },
  "scripts": {
   "detect.py": {
@@ -220,6 +220,14 @@
    "exit_codes": {
     "0": "stdin EOF 正常退出",
     "2": "启动或协议错误"
+   },
+   "key_flags": []
+  },
+  "make_llms.py": {
+   "role": "仓库 llms.txt 生成器（agent 检索说明书，llmstxt 规约；仓库资产非发布包内）",
+   "exit_codes": {
+    "0": "生成成功",
+    "1": "生成失败"
    },
    "key_flags": []
   }

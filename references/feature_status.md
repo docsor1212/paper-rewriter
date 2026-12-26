@@ -10,6 +10,7 @@
 
 | 能力 | 状态 | 版本 |
 |---|---|---|
+| **可发现性纵深**（scripts/make_llms.py 仓库 llms.txt 生成器〔llmstxt 规约：标题/摘要/Scripts/Key docs/Verification 五节——源=cli_manifest.json+SKILL 头部单一来源派生；仓库资产非发布包内〕·cli_manifest 挂载第 15 项） | 稳定 | v6.6 |
 | **规模与并发纵深**（pipeline --batch --jobs 并发 worker〔1=顺序缺省；上限 8 收拢；ThreadPool 保序执行+等价性实测〔并发=顺序输出逐字节一致〕·内存预算断言〔worker×最大文件×3 超 60% 系统内存自动降回 1——硬编码闸跳不过〕·argparse help 百分号转义〔裸 % 系 → %%：--help 崩溃修复〕） | 稳定 | v6.5 |
 | **报告交互纵深**（_page 长报告锚点目录〔card≥6 自动注入本页目录——纯 HTML 零 JS；h1/h2 卡直达锚点；打印 @media print 隐藏；暗色变量共存〕·短报告不注入） | 稳定 | v6.4 |
 | **2026Q4 新模型特征库 v5**（en_2026 组补充句对拔高式〔X isn't just Y. It's Z——slop 社区实证形态；人写对照零触发〕·em-dash 阈值 2026 外部实测佐证〔前沿模型 9/千词仍超现役 5.0 档——阈值维持，佐证入档 calibration.md〕·zh 侧无证据不加词〔诚实口径〕） | 稳定 | v6.3 |
@@ -182,6 +183,7 @@
 | **2026Q4 new-model signal library v5** (en_2026 group gains the paired-elevation shape 〔X isn't just Y. It's Z — slop-community evidenced; zero triggers on the human control〕 · em-dash threshold externally corroborated 〔frontier models emit ~9/1k words even when told not to — above the current 5.0 tier; threshold unchanged, evidence archived in calibration.md〕 · zh side: no additions without evidence 〔honest scope〕) | Stable | v6.3 |
 | **Report interaction depth** (_page long-report anchor TOC 〔auto-injected at ≥6 cards — pure HTML zero-JS; h1/h2 cards get direct anchors; hidden in @media print; dark-theme variables coexist〕 · short reports unaffected) | Stable | v6.4 |
 | **Scale & concurrency depth** (pipeline --batch --jobs concurrent workers 〔1=sequential default; cap 8 clamped; ThreadPool order-preserving with byte-identical sequential/concurrent output verified〕 · memory-budget assertion 〔workers×max-file×3 over 60% system RAM auto-downgrades to 1 — hardcoded gate〕 · argparse help percent escaping 〔bare % → %%: --help crash fixed〕) | Stable | v6.5 |
+| **Discoverability depth** (scripts/make_llms.py repo llms.txt generator 〔llmstxt.org spec: title/summary/Scripts/Key docs/Verification sections — derived single-source from cli_manifest.json + SKILL head; repo asset, not in the release package〕 · cli_manifest mounts item 15) | Stable | v6.6 |
 
 Scale envelope: 800K-char chunks (2K overlap) · 50MB file cap · 120s step budget.
 
