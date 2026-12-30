@@ -72,7 +72,8 @@ def test_sentences_csv():
         check("c.BOM", raw[:3] == b"\xef\xbb\xbf")
         text = raw.decode("utf-8-sig")
         lines = text.strip().split("\n")
-        check("c.表头", lines[0].rstrip("\r") == "i,score,level,top,hits,text", repr(lines[0]))
+        # v6.9 增 span 列
+        check("c.表头", lines[0].rstrip("\r") == "i,score,level,top,hits,text,spans", repr(lines[0]))
         check("c.行数", len(lines) == 3, str(len(lines)))
         check("c.首行命中", "32" in lines[1] and "众所周知" in lines[1], lines[1][:60])
         # 不带 --csv 不写盘
@@ -101,7 +102,7 @@ def test_wiring():
 
 
 def test_version():
-    check("ver.5.25.0", hxt_core.__version__ == "6.7.0", hxt_core.__version__)
+    check("ver.5.25.0", hxt_core.__version__ == "6.9.0", hxt_core.__version__)
     rm = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
     check("ver.README对账", "Current: v%s" % hxt_core.__version__ in rm)
 
