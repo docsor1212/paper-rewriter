@@ -77,6 +77,20 @@ box-shadow:0 8px 24px rgba(0,0,0,.18)}
   .toc a{animation: toc-hl linear both;animation-timeline: view()}
   @keyframes toc-hl{0%,100%{color:var(--muted)}50%{color:var(--text);font-weight:700}}
 }
+/* v7.4.0 纯 CSS 状态筛选（:has + radio；旧浏览器显示全部行） */
+.batch-filter input{position:absolute;opacity:0;width:0;height:0}
+.batch-filter label{display:inline-block;margin:0 8px 0 2px;padding:2px 10px;
+border:1px solid var(--border);border-radius:12px;font-size:12px;cursor:pointer;
+color:var(--muted)}
+.wrap:has(#bf-fail:checked) tr:not([data-status="FAIL"]){display:none}
+.wrap:has(#bf-ok:checked) tr:not([data-status="PASS"]){display:none}
+.wrap:has(#bf-fail:checked) label[for="bf-fail"],
+.wrap:has(#bf-ok:checked) label[for="bf-ok"]{background:var(--pillbg);color:var(--text)}
+@media print{
+  .batch-filter{display:none}
+  .wrap:has(#bf-fail:checked) tr:not([data-status="FAIL"]){display:table-row}
+  .wrap:has(#bf-ok:checked) tr:not([data-status="PASS"]){display:table-row}
+}
 @media (max-width:640px){
   .wrap{padding:12px}.card{padding:12px}table{font-size:12px}
   th,td{padding:5px 6px}
@@ -533,10 +547,15 @@ def render_batch_summary(rows, root=""):
     for r in rows:
         fn, before, after, integrity, delta = (list(r) + ["—"] * 5)[:5]
         bad = ("FAIL" in str(integrity)) or str(integrity).startswith("错误")
-        trs.append("<tr%s><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-            " class='bad'" if bad else "", esc(str(fn)), esc(str(before)),
+        st = "FAIL" if bad else "PASS"
+        trs.append("<tr%s data-status='%s'><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            " class='bad'" if bad else "", st, esc(str(fn)), esc(str(before)),
             esc(str(after)), esc(str(integrity)), esc(str(delta))))
-    body += ("<div class='card'><table><tr><th>文件</th><th>前分</th><th>后分</th>"
+    _filter = ("<div class='card batch-filter'><span class='meta'>状态筛选（纯 CSS 零 JS）：</span>"
+               "<input type='radio' name='bf' id='bf-all' checked><label for='bf-all'>全部</label>"
+               "<input type='radio' name='bf' id='bf-fail'><label for='bf-fail'>仅 FAIL/错误</label>"
+               "<input type='radio' name='bf' id='bf-ok'><label for='bf-ok'>仅 PASS</label></div>")
+    body += (_filter + "<div class='card'><table><tr><th>文件</th><th>前分</th><th>后分</th>"
              "<th>完整性</th><th>长度差</th></tr>%s</table>"
              "<p class='meta'>FAIL/错误行红色高亮——先修再交付；深度信息见汇总 CSV。</p></div>" % "".join(trs))
     return _page("批量管线汇总", body) + _FOOT.format(ts=_now())

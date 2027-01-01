@@ -65,6 +65,9 @@ def main():
                          "（哪句→什么操作→守什么→怎么验，plan --handoff 同款），"
                          "执行改写的 agent 可直接照做——省去单独跑 plan 一步")
     _g_adv.add_argument("--html", help="生成单文件 HTML 报告到此路径")
+    _g_adv.add_argument("--sort", choices=["score-desc", "name", "fail-first"],
+                        default="score-desc",
+                        help="批量汇总排序键（v7.4.0，仅 --batch 生效；生成期排序零 JS）")
     _g_adv.add_argument("--track", help="输出修订记录（.md+.json）到此路径基名")
     _g_adv.add_argument("--batch", help="批量模式：目录内全部 .txt/.md/.docx/.pdf 逐个「清理+守卫」，汇总 CSV 输出到 stdout/此路径")
     _g_adv.add_argument("--jobs", type=int, default=1,
@@ -327,7 +330,16 @@ def main():
             import reporter as _rep
             try:
                 with open(args.html, "w", encoding="utf-8") as hf:
-                    hf.write(_rep.render_batch_summary(rows_out, root=args.batch))
+                    _rows = list(rows_out)
+                    _sk = getattr(args, "sort", "score-desc")
+                    if _sk == "name":
+                        _rows.sort(key=lambda x: str(x[0]))
+                    elif _sk == "fail-first":
+                        _rows.sort(key=lambda x: (0 if ("FAIL" in str(x[3]) or str(x[3]).startswith("错误")) else 1,
+                                                  -int(x[1]) if str(x[1]).isdigit() else 0))
+                    else:
+                        _rows.sort(key=lambda x: -int(x[1]) if str(x[1]).isdigit() else 10 ** 9)
+                    hf.write(_rep.render_batch_summary(_rows, root=args.batch))
                 print("批量汇总 HTML 已写入 %s" % args.html, file=sys.stderr)
             except OSError as e:
                 print("错误: 无法写入 %s（%s）" % (args.html, e), file=sys.stderr)
