@@ -1,7 +1,7 @@
 {
  "_meta": {
   "note": "机器可读 CLI 清单（v5.46.0 互操作预备）：脚本/一句话职责/退出码契约/关键参数——agent 与 CI 消费的单一入口；与 references/api.md、errors.md 对账（闸内建）",
-  "version": "7.4.0"
+  "version": "7.5.0"
  },
  "scripts": {
   "detect.py": {
@@ -239,6 +239,17 @@
    },
    "key_flags": [
     "--json"
+   ]
+  },
+  "evidence_checklist.py": {
+   "role": "作者过程证据空白清单生成器（合规与溯源纵深；不代填不证明）",
+   "exit_codes": {
+    "0": "生成成功",
+    "2": "用法错误"
+   },
+   "key_flags": [
+    "-o",
+    "--title"
    ]
   }
  }
